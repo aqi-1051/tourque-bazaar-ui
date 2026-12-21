@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TorqueBazaar — Customer Storefront (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="270eac16804f8b75===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-amber': '#D9531E',
+        'brand-teal': '#0D7377',
+        'light-success': '#147739',
+        'light-warning': '#B45309',
+        'light-primary': '#A73400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CB4914',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#00696D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9DF0F4',
+        'light-on-secondary-container': '#037074',
+        'light-tertiary': '#005F9D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FEDBD0',
+        'light-on-surface-variant': '#594139',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'dark-success': '#51A16F',
+        'dark-warning': '#BD6725',
+        'dark-primary': '#FFB59C',
+        'dark-on-primary': '#5C1900',
+        'dark-primary-container': '#F1642F',
+        'dark-on-primary-container': '#2D0800',
+        'dark-secondary': '#81D4D8',
+        'dark-on-secondary': '#003739',
+        'dark-secondary-container': '#006F73',
+        'dark-on-secondary-container': '#9BEEF2',
+        'dark-tertiary': '#9CCAFF',
+        'dark-on-tertiary': '#003257',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#594139',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#594139',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#" class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings_suggest</span>
+            </span>
+            <div>
+              <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface block">TorqueBazaar</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">OEM Parts • Pan-India</span>
+            </div>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-md">
+            <a href="#finder" class="font-body text-label-lg text-light-primary dark:text-dark-primary">Parts Finder</a>
+            <a href="#catalog" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Catalog</a>
+            <a href="#offers" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Regional Offers</a>
+            <a href="#feedback" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Social Reviews</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Location Selector -->
+          <div class="flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant max-w-full">
+            <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">location_on</span>
+            <select id="regionSelect" aria-label="Select shop region" class="bg-transparent border-0 p-0 pr-gutter-md font-body text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              <option value="bengaluru">Bengaluru — Koramangala</option>
+              <option value="delhi">Delhi NCR — Karol Bagh</option>
+              <option value="pune">Pune — Baner Hub</option>
+              <option value="mumbai">Mumbai — Andheri East</option>
+            </select>
+          </div>
+
+          <!-- Offer Notifications Bell -->
+          <div class="relative">
+            <button id="notifToggle" type="button" aria-label="Regional offer notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm tabular-nums">2</span>
+              </span>
+            </button>
+            <div id="notifPopover" hidden class="absolute right-0 mt-gutter-sm w-80 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-lg p-gutter-md z-40">
+              <div class="flex items-center justify-between mb-gutter-sm">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Offers in <span id="notifRegionLabel">Bengaluru</span></span>
+                <button id="notifClose" type="button" aria-label="Close notifications" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <div id="notifList" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span id="themeIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button id="cartBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm shadow-sm hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg tabular-nums">Order (<span id="cartCount">2</span>)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero & Indian Car Make/Model Finder -->
+      <section id="finder" class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+            <span class="font-body text-label-sm">100% Fitment Guarantee for 14+ Indian Car Makes</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Genuine spare parts matched to your exact Indian car model.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            Select your car make, model, and year to filter OEM brake pads, filters, clutch kits, and ignition parts ready for same-day regional dispatch.
+          </p>
+
+          <!-- Car Make & Model Selector Card -->
+          <form id="vehicleFinderForm" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-gutter-md items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Car Make</span>
+              <select id="makeSelect" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md px-gutter-sm py-gutter-sm">
+                <option value="Maruti Suzuki">Maruti Suzuki</option>
+                <option value="Hyundai">Hyundai</option>
+                <option value="Tata">Tata</option>
+                <option value="Mahindra">Mahindra</option>
+                <option value="Kia">Kia</option>
+                <option value="Toyota">Toyota</option>
+                <option value="Honda">Honda</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Model</span>
+              <select id="modelSelect" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md px-gutter-sm py-gutter-sm">
+                <option value="Swift (2018–2026)">Swift (2018–2026)</option>
+                <option value="Baleno">Baleno</option>
+                <option value="Brezza">Brezza</option>
+                <option value="Grand Vitara">Grand Vitara</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fuel / Engine</span>
+              <select id="fuelSelect" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md px-gutter-sm py-gutter-sm">
+                <option value="1.2L Petrol">1.2L Petrol</option>
+                <option value="1.5L Diesel">1.5L Diesel</option>
+                <option value="CNG Factory">CNG Factory</option>
+              </select>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm shadow-sm hover:opacity-90">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Find Parts</span>
+            </button>
+          </form>
+          <p id="activeFitmentNote" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">
+            Showing verified parts for: Maruti Suzuki Swift (2018–2026) • 1.2L Petrol
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnzNf4lz8TFRRG4tnfhyqTj8ExTFoWBGq1Z3BCrdZZHmClZ7ndXPzv-jB_5RrqYd4JzQWnPyCHPF3QQ45_62wQTv_jzqMlv8qX2ffQSK6fG5gF4I2zyFrY8fYGg3WD7VkLLLqzLw8dsZTB-_agsLvait3Y680rybdB0qm6DDl_e9In9Qoh9lruh0m2GXVFj0H7qOB9qPzHtRql6fQKUWZ0oYszH8tUWyU4jMCByO8ofAN_t1l71XupFcs" alt="Precision automotive brake rotor, ceramic pads, spark plugs, and oil filter" class="w-full h-80 object-cover" data-stitch-original-src="7fc491e82522921c===../../images/hero_spare_parts.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Regional Promotional Freebie Banner -->
+      <section id="offers" class="max-w-7xl mx-auto px-gutter-lg pb-gutter-xl">
+        <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_offer</span>
+            </span>
+            <div>
+              <h2 id="bannerTitle" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Bengaluru Regional Freebie: Free Cabin Air Filter on Orders Above ₹3,499</h2>
+              <p id="bannerSub" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Valid at Koramangala Hub &amp; doorstep delivery across 560xxx PIN codes until 31 Dec 2026.</p>
+            </div>
+          </div>
+          <button id="claimOfferBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container px-gutter-lg py-gutter-sm hover:opacity-90 shrink-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Apply Freebie</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Parts Catalog Grid -->
+      <section id="catalog" class="max-w-7xl mx-auto px-gutter-lg pb-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Compatible Spare Parts</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">OEM-grade components stocked for immediate Indian workshop &amp; home delivery.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-cat="all" class="cat-chip rounded-full px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-body text-label-sm">All Parts</button>
+            <button type="button" data-cat="Braking" class="cat-chip rounded-full px-gutter-md py-gutter-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm">Braking</button>
+            <button type="button" data-cat="Engine" class="cat-chip rounded-full px-gutter-md py-gutter-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm">Engine &amp; Filters</button>
+            <button type="button" data-cat="Transmission" class="cat-chip rounded-full px-gutter-md py-gutter-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm">Clutch &amp; Drive</button>
+          </div>
+        </div>
+
+        <div id="partsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Braking" class="part-card h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded bg-light-surface-container dark:bg-dark-surface-container h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEHXPJQqP-Zol8UdSf7at2Ls9XlXGVr_ZfrYrlys_RAxlKSD-RKvLCz5dIItzWXf_WfaEDhag0oz0HO6UCwjWuNGNvwWRWDuRLoxcqXF8I961MQSYLy3qHsj_VTMB6u-0Y1tgAXmyxT7EKeOj1YZl72vD0k0zJkxDJ22Nl5DH5ZtLLTCjKTZEq19tUhrXuk1tZxZQXh21iS07SgzfsS8o3jhGvEKiDWXaNv3S_-cUi3kuaAsmBYXo" alt="Ceramic front disc brake pad set" class="w-full h-full object-cover" data-stitch-original-src="2bbc2c9195143c26===../../images/part_brake_pad.jpg">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">OEM-MS-41120</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">OEM Verified</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Bosch Ceramic Front Brake Pad Set</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Maruti Swift, Baleno, Hyundai i20</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">₹2,450</span>
+              <button type="button" class="add-part-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Add to Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Engine" class="part-card h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded bg-light-surface-container dark:bg-dark-surface-container h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpAriuVEJMbuA4QRkL_AqiuaNYVgpLeaL8U8GzV0WB-TO-TAygFTnravgwuvp8HCV8t2eE8rB-GH3BlEiSHNv49pXTW1e7DyqYNvMVU3MSiD0RqRGJYuY4wjKksHyE6EkLaxgJ8TZcTp89iaK7r6S61o9kiqLPWr-MJD2xPoeo96kLA9LStAM5lfvRLOSWIoxLYVMEq3rWkZIVFFzt334WD3V-Ip3MPlRriMDHe7eA7rZDYoQL8h_O" alt="Spin-on synthetic engine oil filter" class="w-full h-full object-cover" data-stitch-original-src="6fa1820cd6d8934b===../../images/part_oil_filter.jpg">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">OEM-HY-26300</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">OEM Verified</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Mahle Spin-On Engine Oil Filter</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Hyundai Creta, Kia Seltos, Tata Nexon</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">₹680</span>
+              <button type="button" class="add-part-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Add to Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Engine" class="part-card h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded bg-light-surface-container dark:bg-dark-surface-container h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfGMWYXSEtX7WlC3CZx76Ga5i-q6uq_d_inBbWPylXkq2xwSxk6pDA4mGfoxvx_ipOn1qYgsqMdYER6En5ugIebvW3VONNl4JVA4i0MWRAU-r7JVDRzX-s-QYBebjc5z8pmb7ZCruvlKTowxUNP7QhSdBDZ7TnVn7vRr-So9mr4wDKb54syOqbpijPQjpaeUPmnmCXU1Z-1LvAUwCpGHMTyJuX-Z6s66P-dIK-xJLwQfXjS0rhicAEug" alt="Iridium spark plug set of four" class="w-full h-full object-cover" data-stitch-original-src="390a0987ab3e3ea8===../../images/part_spark_plug.jpg">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">NGK-IR-9024</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">OEM Verified</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">NGK Laser Iridium Spark Plug (Set of 4)</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Maruti Swift, Honda City, Toyota Glanza</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,890</span>
+              <button type="button" class="add-part-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Add to Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Transmission" class="part-card h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded bg-light-surface-container dark:bg-dark-surface-container h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgB9GZCfVK3TUw-S0u2XQhyb1m8tylCpboLNzHFqTr_eZ5pX9Uh303xRmR55RnYLFmwwKHClhSCD5JDRdbF-01scm7QM74A7x-nDnwDXefgUV5MftPCKZCXo0P6rd43s5kZTrkYl-knGL8Fh1bPwWWGgXpXXSTu2R7lvGN5W4GhyKk9HGCI5Fvk7AczjEUSmaGsaFTwddRbKp3E08jEZmZcl4SggKvy_5vn4rH158PgmjogRj4J2xK" alt="Heavy-duty clutch plate and pressure plate assembly" class="w-full h-full object-cover" data-stitch-original-src="787035b98b7e272b===../../images/part_clutch_kit.jpg">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">VAL-CL-8284</span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">OEM Verified</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Valeo Heavy-Duty Clutch Plate Assembly</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Mahindra XUV700, Scorpio-N, Tata Harrier</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">₹6,950</span>
+              <button type="button" class="add-part-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs hover:opacity-90">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Add to Order</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Social Feedback & Community Reviews -->
+      <section id="feedback" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <!-- Share Feedback Composer -->
+          <div class="lg:col-span-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Share Feedback on Social Media</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Post your part fitment &amp; workshop experience directly to X, Instagram, or WhatsApp Community.</p>
+            <form id="socialForm" class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Your Car &amp; Part Purchased</span>
+                <input id="socialVehicle" type="text" placeholder="e.g. Tata Nexon — Bosch Ceramic Brake Pads" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-md py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Review Note</span>
+                <textarea id="socialNote" rows="3" placeholder="Exact OEM fitment, delivered in 3 hours in Bengaluru..." class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-md py-gutter-sm"></textarea>
+              </label>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <select id="socialChannel" aria-label="Choose social media channel" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-label-sm px-gutter-md py-gutter-sm">
+                  <option value="Instagram">Instagram Story</option>
+                  <option value="X (Twitter)">X (Twitter)</option>
+                  <option value="WhatsApp">WhatsApp Group</option>
+                </select>
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm hover:opacity-90">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+                  <span class="font-body text-label-lg">Share Review</span>
+                </button>
+              </div>
+              <p id="socialStatus" hidden class="font-body text-label-sm text-light-success dark:text-dark-success">Shared to social feed and synced with TorqueBazaar dealer pulse.</p>
+            </form>
+          </div>
+
+          <!-- Verified Customer Reviews -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-sm text-light-secondary dark:text-dark-secondary">Instagram • Bengaluru</span>
+                  <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">5.0 ★</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  &#34;Ordered front brake pads for my 2022 Maruti Swift ZXi. Got the free cabin filter regional offer and same-evening fitment at Koramangala.&#34;
+                </p>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rohan Kulkarni • @rohan_drives</span>
+            </article>
+
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-sm text-light-secondary dark:text-dark-secondary">X (Twitter) • Delhi NCR</span>
+                  <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">4.9 ★</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  &#34;Matched my Mahindra XUV700 Diesel clutch assembly by exact year and variant. Zero guesswork and transparent GST invoice.&#34;
+                </p>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ananya Verma • @ananya_v</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">TorqueBazaar India • Genuine OEM &amp; Aftermarket Motor Parts</span>
+        <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Support: 1800-209-4480 • GSTIN Verified</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const modelsByMake = {
+        'Maruti Suzuki': ['Swift (2018–2026)', 'Baleno', 'Brezza', 'Grand Vitara', 'WagonR'],
+        'Hyundai': ['Creta', 'i20', 'Venue', 'Verna', 'Grand i10 Nios'],
+        'Tata': ['Nexon', 'Punch', 'Harrier', 'Altroz', 'Safari'],
+        'Mahindra': ['XUV700', 'Scorpio-N', 'Thar', 'XUV3XO', 'Bolero'],
+        'Kia': ['Seltos', 'Sonet', 'Carens'],
+        'Toyota': ['Innova Hycross', 'Fortuner', 'Urban Cruiser Hyryder', 'Glanza'],
+        'Honda': ['City', 'Amaze', 'Elevate']
+      };
+
+      const offersByRegion = {
+        bengaluru: {
+          label: 'Bengaluru',
+          title: 'Bengaluru Regional Freebie: Free Cabin Air Filter on Orders Above ₹3,499',
+          sub: 'Valid at Koramangala Hub & doorstep delivery across 560xxx PIN codes until 31 Dec 2026.',
+          items: [
+            'Free Cabin Air Filter on ₹3,499+ orders (Koramangala)',
+            '15% off Brake Pad + Rotor installation at Bengaluru bays'
+          ]
+        },
+        delhi: {
+          label: 'Delhi NCR',
+          title: 'Delhi NCR Offer: Free Wiper Blade Pair + 10% Off Winter Engine Oil Kit',
+          sub: 'Valid at Karol Bagh & Gurugram hubs across 110xxx / 122xxx PIN codes.',
+          items: [
+            'Free Bosch Wiper Blade Pair on ₹2,999+ orders',
+            'Flat ₹500 off Clutch & Flywheel service in Delhi NCR'
+          ]
+        },
+        pune: {
+          label: 'Pune',
+          title: 'Pune Hub Freebie: Complimentary Coolant Top-Up & Alignment Check',
+          sub: 'Valid at Baner Hub & PCMC express delivery zones.',
+          items: [
+            'Free 1L Coolant Top-Up with any Engine Filter kit',
+            'Same-day express courier across Baner, Kothrud & Wakad'
+          ]
+        },
+        mumbai: {
+          label: 'Mumbai',
+          title: 'Mumbai Offer: Free Monsoon Brake Inspection + 12% Off Spark Plugs',
+          sub: 'Valid at Andheri East hub & MMR delivery zones.',
+          items: [
+            'Free 12-point Brake Pad thickness inspection at Andheri East',
+            '12% instant discount on NGK Iridium Spark Plug sets'
+          ]
+        }
+      };
+
+      const makeSelect = document.getElementById('makeSelect');
+      const modelSelect = document.getElementById('modelSelect');
+      const fuelSelect = document.getElementById('fuelSelect');
+      const activeFitmentNote = document.getElementById('activeFitmentNote');
+
+      makeSelect.addEventListener('change', function () {
+        const list = modelsByMake[makeSelect.value] || ['Standard'];
+        modelSelect.innerHTML = list.map(m => '<option value="' + m + '">' + m + '</option>').join('');
+      });
+
+      document.getElementById('vehicleFinderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        activeFitmentNote.textContent = 'Showing verified parts for: ' + makeSelect.value + ' ' + modelSelect.value + ' • ' + fuelSelect.value;
+      });
+
+      const regionSelect = document.getElementById('regionSelect');
+      const notifRegionLabel = document.getElementById('notifRegionLabel');
+      const notifList = document.getElementById('notifList');
+      const bannerTitle = document.getElementById('bannerTitle');
+      const bannerSub = document.getElementById('bannerSub');
+
+      function renderRegion(key) {
+        const data = offersByRegion[key] || offersByRegion.bengaluru;
+        notifRegionLabel.textContent = data.label;
+        bannerTitle.textContent = data.title;
+        bannerSub.textContent = data.sub;
+        notifList.innerHTML = data.items.map(item =>
+          '<div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">' + item + '</div>'
+        ).join('');
+      }
+      renderRegion('bengaluru');
+      regionSelect.addEventListener('change', function () { renderRegion(regionSelect.value); });
+
+      const notifPopover = document.getElementById('notifPopover');
+      document.getElementById('notifToggle').addEventListener('click', function () {
+        notifPopover.hidden = !notifPopover.hidden;
+      });
+      document.getElementById('notifClose').addEventListener('click', function () {
+        notifPopover.hidden = true;
+      });
+
+      const cartCountEl = document.getElementById('cartCount');
+      let cartCount = 2;
+      document.querySelectorAll('.add-part-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          cartCount += 1;
+          cartCountEl.textContent = String(cartCount);
+          const span = btn.querySelector('span');
+          span.textContent = 'Added';
+          setTimeout(() => { span.textContent = 'Add to Order'; }, 1000);
+        });
+      });
+
+      document.querySelectorAll('.cat-chip').forEach(chip => {
+        chip.addEventListener('click', function () {
+          const cat = chip.getAttribute('data-cat');
+          document.querySelectorAll('.part-card').forEach(card => {
+            card.hidden = !(cat === 'all' || card.getAttribute('data-category') === cat);
+          });
+        });
+      });
+
+      document.getElementById('claimOfferBtn').addEventListener('click', function () {
+        const span = this.querySelector('span');
+        span.textContent = 'Freebie Applied';
+      });
+
+      document.getElementById('socialForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('socialStatus').hidden = false;
+      });
+
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeIcon.textContent = dark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('tb_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try {
+        if (localStorage.getItem('tb_theme') === 'dark') applyTheme(true);
+      } catch (e) {}
+      themeToggle.addEventListener('click', function () {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+    })();
+  </script>
+
+
+</body></html>

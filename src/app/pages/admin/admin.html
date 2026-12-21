@@ -1,0 +1,943 @@
+<app-admin-shell
+  [pageTitle]="pageTitle()"
+  [pageSubtitle]="pageSubtitle()"
+  (signedOut)="onSignedOut()"
+>
+  <div header-actions class="flex items-center gap-gutter-xs">
+    @if (store.currentStaffRole() !== 'Sales Boy') {
+      <!-- Mobile Period Select -->
+      <select
+        [value]="store.selectedPeriod()"
+        (change)="onPeriodSelect($event)"
+        aria-label="Sales matrix period"
+        class="md:hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm px-gutter-sm py-gutter-xs"
+      >
+        @for (period of periods; track period.key) {
+          <option [value]="period.key">{{ period.label }}</option>
+        }
+      </select>
+
+      <!-- Desktop Daily / Weekly / Monthly Matrix Switcher -->
+      <div
+        role="group"
+        aria-label="Sales matrix period"
+        class="hidden md:inline-flex rounded-full bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        @for (period of periods; track period.key) {
+          <button
+            type="button"
+            (click)="store.setPeriod(period.key)"
+            [class]="
+              store.selectedPeriod() === period.key
+                ? 'rounded-full px-gutter-md py-gutter-xs font-body text-label-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors whitespace-nowrap'
+                : 'rounded-full px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap'
+            "
+          >
+            {{ period.label }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (store.currentStaffRole() === 'Sales Boy') {
+    <app-sales-boy-desk />
+  } @else {
+  <!-- 4 KPI Cards (2x2 on mobile, 4-col on desktop) -->
+  <section
+    id="metrics"
+    class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm md:gap-gutter-lg items-stretch"
+  >
+    <article
+      class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs md:gap-gutter-sm"
+    >
+      <header class="flex items-center justify-between gap-gutter-xs">
+        <h2
+          class="font-body text-label-sm md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          <span class="lg:hidden">Sales Revenue</span>
+          <span class="hidden lg:inline">Parts &amp; Service Revenue</span>
+        </h2>
+        <mat-icon
+          class="hidden sm:inline-flex text-light-primary dark:text-dark-primary text-[20px] w-[20px] h-[20px]"
+          aria-hidden="true"
+          >trending_up</mat-icon
+        >
+      </header>
+      <div>
+        <p
+          class="font-headline text-title-lg lg:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums"
+        >
+          <span class="lg:hidden">{{
+            store.kpiMetrics().revenueCompact
+          }}</span>
+          <span class="hidden lg:inline">{{
+            store.kpiMetrics().revenueFormatted
+          }}</span>
+        </p>
+        <p
+          class="font-body text-label-sm text-light-success dark:text-dark-success"
+        >
+          {{ store.kpiMetrics().deltaLabel }}
+        </p>
+      </div>
+    </article>
+
+    <article
+      class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs md:gap-gutter-sm"
+    >
+      <header class="flex items-center justify-between gap-gutter-xs">
+        <h2
+          class="font-body text-label-sm md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          <span class="lg:hidden">Car Services</span>
+          <span class="hidden lg:inline">Car Services Completed</span>
+        </h2>
+        <mat-icon
+          class="hidden sm:inline-flex text-light-secondary dark:text-dark-secondary text-[20px] w-[20px] h-[20px]"
+          aria-hidden="true"
+          >directions_car</mat-icon
+        >
+      </header>
+      <div>
+        <p
+          class="font-headline text-title-lg lg:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums"
+        >
+          {{ store.kpiMetrics().servicesLabel }}
+        </p>
+        <p
+          class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          Maruti, Tata, Hyundai, Mahindra
+        </p>
+      </div>
+    </article>
+
+    <a
+      routerLink="/admin/social-reviews"
+      class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs md:gap-gutter-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+    >
+      <header class="flex items-center justify-between gap-gutter-xs">
+        <h2
+          class="font-body text-label-sm md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          <span class="lg:hidden">Social Pulse</span>
+          <span class="hidden lg:inline">Social Sentiment</span>
+        </h2>
+        <mat-icon
+          class="hidden sm:inline-flex text-light-primary dark:text-dark-primary text-[20px] w-[20px] h-[20px]"
+          aria-hidden="true"
+          >thumb_up</mat-icon
+        >
+      </header>
+      <div>
+        <p
+          class="font-headline text-title-lg lg:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums"
+        >
+          <span class="lg:hidden">94.2% Pos</span>
+          <span class="hidden lg:inline">{{
+            store.socialStats().sentimentPct
+          }}</span>
+        </p>
+        <p
+          class="font-body text-label-sm text-light-success dark:text-dark-success tabular-nums"
+        >
+          {{ store.socialStats().totalShares }} customer shares
+        </p>
+      </div>
+    </a>
+
+    @if (store.canAccessSection('payroll')) {
+      <a
+        routerLink="/admin/payroll"
+        class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs md:gap-gutter-sm hover:border-light-secondary dark:hover:border-dark-secondary transition-colors"
+      >
+        <header class="flex items-center justify-between gap-gutter-xs">
+          <h2
+            class="font-body text-label-sm md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span class="lg:hidden">Payroll</span>
+            <span class="hidden lg:inline">Monthly Staff Payroll</span>
+          </h2>
+          <mat-icon
+            class="hidden sm:inline-flex text-light-secondary dark:text-dark-secondary text-[20px] w-[20px] h-[20px]"
+            aria-hidden="true"
+            >payments</mat-icon
+          >
+        </header>
+        <div>
+          <p
+            class="font-headline text-title-lg lg:text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums"
+          >
+            <span class="lg:hidden">{{ store.payrollSummary().compact }}</span>
+            <span class="hidden lg:inline">{{
+              store.payrollSummary().formatted
+            }}</span>
+          </p>
+          @if (store.payrollSummary().pendingCount > 0) {
+            <p
+              class="font-body text-label-sm text-light-warning dark:text-dark-warning tabular-nums"
+            >
+              {{ store.payrollSummary().pendingCount }} payouts pending
+            </p>
+          } @else {
+            <p
+              class="font-body text-label-sm text-light-success dark:text-dark-success"
+            >
+              All payouts settled
+            </p>
+          }
+        </div>
+      </a>
+    } @else {
+      <a
+        routerLink="/admin/parts"
+        class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs md:gap-gutter-sm hover:border-light-secondary dark:hover:border-dark-secondary transition-colors"
+      >
+        <header class="flex items-center justify-between gap-gutter-xs">
+          <h2
+            class="font-body text-label-sm md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span class="lg:hidden">Outlet Scope</span>
+            <span class="hidden lg:inline">Assigned Outlet Scope</span>
+          </h2>
+          <mat-icon
+            class="hidden sm:inline-flex text-light-secondary dark:text-dark-secondary text-[20px] w-[20px] h-[20px]"
+            aria-hidden="true"
+            >storefront</mat-icon
+          >
+        </header>
+        <div>
+          <p
+            class="font-headline text-title-md lg:text-title-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            {{ store.currentStaffOutlet()?.name || store.currentStaffCityLabel() }}
+          </p>
+          <p
+            class="font-body text-label-sm text-light-secondary dark:text-dark-secondary"
+          >
+            {{ store.currentStaffRole() }}
+          </p>
+        </div>
+      </a>
+    }
+  </section>
+
+  <!-- Mobile Operations Tab Switcher -->
+  <nav
+    aria-label="Overview quick tabs"
+    class="lg:hidden grid grid-cols-4 gap-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant"
+  >
+    @for (tab of mobileTabs; track tab.key) {
+      <button
+        type="button"
+        (click)="setMobileTab(tab.key)"
+        [class]="
+          activeMobileTab() === tab.key
+            ? 'rounded px-gutter-xs py-gutter-xs font-body text-label-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors'
+            : 'rounded px-gutter-xs py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors'
+        "
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </nav>
+
+  <!-- Sales & Car Service Records CRUD Section -->
+  <section
+    id="sales-crud"
+    [class]="
+      activeMobileTab() === 'sales'
+        ? 'flex flex-col gap-gutter-md'
+        : 'hidden lg:flex flex-col gap-gutter-md'
+    "
+  >
+    <div
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm md:gap-gutter-md"
+    >
+      <div>
+        <h2
+          class="font-headline text-title-lg lg:text-headline-md text-light-on-surface dark:text-dark-on-surface"
+        >
+          <span class="lg:hidden">Recent Sales &amp; Services</span>
+          <span class="hidden lg:inline"
+            >Sales Information &amp; Car Services</span
+          >
+        </h2>
+        <p
+          class="hidden lg:block font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          Create, modify, or delete parts orders and workshop service logs.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm flex-wrap">
+        <div class="relative hidden sm:block">
+          <input
+            type="search"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+            placeholder="Search ID, car, or hub..."
+            aria-label="Search sales records"
+            class="rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-body-md pl-gutter-md pr-gutter-lg py-gutter-xs w-56"
+          />
+        </div>
+
+        <button
+          type="button"
+          (click)="openAddModal()"
+          class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm shadow-sm hover:opacity-90 transition-opacity whitespace-nowrap"
+        >
+          <mat-icon class="text-[18px] w-[18px] h-[18px]" aria-hidden="true"
+            >add</mat-icon
+          >
+          <span class="font-body text-label-sm lg:text-label-lg">
+            <span class="lg:hidden">Add</span>
+            <span class="hidden lg:inline">Add Sale / Service</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Card List -->
+    <div class="flex flex-col gap-gutter-sm md:hidden">
+      @if (filteredRecords().length === 0) {
+        <div
+          class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg text-center"
+        >
+          <p
+            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            No service records found. Tap Add to log a job.
+          </p>
+        </div>
+      } @else {
+        @for (record of filteredRecords(); track record.id) {
+          <article
+            class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs"
+          >
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span
+                class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary"
+                >{{ record.id }}</span
+              >
+              <span
+                class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums font-semibold"
+                >₹{{ store.formatInr(record.amount) }}</span
+              >
+            </div>
+            <p
+              class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              {{ record.car }} — {{ record.service }}
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span
+                class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                >{{ record.region }} Hub • {{ record.dateLabel }}</span
+              >
+              <div class="flex items-center gap-gutter-xs">
+                <button
+                  type="button"
+                  (click)="openEditModal(record)"
+                  [attr.aria-label]="'Edit ' + record.id"
+                  class="p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary"
+                >
+                  <mat-icon
+                    class="text-[18px] w-[18px] h-[18px]"
+                    aria-hidden="true"
+                    >edit</mat-icon
+                  >
+                </button>
+                <button
+                  type="button"
+                  (click)="deleteRecord(record.id)"
+                  [attr.aria-label]="'Delete ' + record.id"
+                  class="p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"
+                >
+                  <mat-icon
+                    class="text-[18px] w-[18px] h-[18px]"
+                    aria-hidden="true"
+                    >delete</mat-icon
+                  >
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      }
+    </div>
+
+    <!-- Desktop Interactive Table -->
+    <div
+      class="hidden md:block rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden"
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead
+            class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            <tr>
+              <th
+                scope="col"
+                class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >
+                Job ID
+              </th>
+              <th
+                scope="col"
+                class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >
+                Indian Car Make &amp; Model
+              </th>
+              <th
+                scope="col"
+                class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >
+                Parts / Service Done
+              </th>
+              <th
+                scope="col"
+                class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >
+                Region
+              </th>
+              <th
+                scope="col"
+                class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+              >
+                Amount
+              </th>
+              <th
+                scope="col"
+                class="px-gutter-md py-gutter-sm text-right font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody
+            class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"
+          >
+            @if (filteredRecords().length === 0) {
+              <tr>
+                <td
+                  colspan="6"
+                  class="px-gutter-md py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                >
+                  No matching sales or service records. Click "Add Sale /
+                  Service" to create one.
+                </td>
+              </tr>
+            } @else {
+              @for (record of filteredRecords(); track record.id) {
+                <tr
+                  class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors"
+                >
+                  <td
+                    class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                  >
+                    {{ record.id }}
+                  </td>
+                  <td
+                    class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
+                  >
+                    {{ record.car }}
+                  </td>
+                  <td
+                    class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    {{ record.service }}
+                  </td>
+                  <td
+                    class="px-gutter-md py-gutter-md font-body text-label-sm text-light-secondary dark:text-dark-secondary whitespace-nowrap"
+                  >
+                    {{ record.region }}
+                  </td>
+                  <td
+                    class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums text-right whitespace-nowrap"
+                  >
+                    ₹{{ store.formatInr(record.amount) }}
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button
+                      type="button"
+                      (click)="openEditModal(record)"
+                      [attr.aria-label]="'Edit record ' + record.id"
+                      class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors"
+                    >
+                      <mat-icon
+                        class="text-[18px] w-[18px] h-[18px]"
+                        aria-hidden="true"
+                        >edit</mat-icon
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      (click)="deleteRecord(record.id)"
+                      [attr.aria-label]="'Delete record ' + record.id"
+                      class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error transition-colors"
+                    >
+                      <mat-icon
+                        class="text-[18px] w-[18px] h-[18px]"
+                        aria-hidden="true"
+                        >delete</mat-icon
+                      >
+                    </button>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Operations Grid (Desktop) / Tabbed Panels (Mobile) -->
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+    <!-- 1. Promotional Freebies & Offers -->
+    <div
+      id="regional-offers"
+      [class]="
+        activeMobileTab() === 'offers'
+          ? 'rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md'
+          : 'hidden lg:flex rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex-col justify-between gap-gutter-md'
+      "
+    >
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2
+            class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Create Regional Freebie
+          </h2>
+          <mat-icon
+            class="text-light-secondary dark:text-dark-secondary text-[22px] w-[22px] h-[22px]"
+            aria-hidden="true"
+            >campaign</mat-icon
+          >
+        </div>
+
+        <form
+          [formGroup]="offerForm"
+          (ngSubmit)="submitOffer()"
+          class="flex flex-col gap-gutter-sm"
+        >
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >Shop / Region</span
+            >
+            <select
+              formControlName="region"
+              class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs"
+            >
+              @for (region of regions; track region.key) {
+                <option [value]="region.fullLabel">
+                  {{ region.fullLabel }}
+                </option>
+              }
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >Promotional Freebie / Offer</span
+            >
+            <input
+              type="text"
+              formControlName="title"
+              placeholder="e.g. Free Wiper Blades on ₹2,999+"
+              class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs"
+            />
+          </label>
+
+          <button
+            type="submit"
+            class="rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container px-gutter-md py-gutter-sm font-body text-label-lg hover:opacity-90 transition-opacity"
+          >
+            Publish Regional Offer
+          </button>
+
+          @if (offerPublishedNotice()) {
+            <p
+              class="font-body text-label-sm text-light-success dark:text-dark-success"
+            >
+              Published &amp; synced live to Customer Storefront.
+            </p>
+          }
+        </form>
+
+        <div
+          class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          @for (note of store.adminOfferNotes(); track note.id) {
+            <div class="flex items-center justify-between gap-gutter-xs py-0.5">
+              <p
+                class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+              >
+                • {{ note.region }}: {{ note.title }}
+              </p>
+              <button
+                type="button"
+                (click)="store.deleteOfferNote(note.id)"
+                [attr.aria-label]="'Remove offer ' + note.title"
+                class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error shrink-0"
+              >
+                <mat-icon
+                  class="text-[16px] w-[16px] h-[16px]"
+                  aria-hidden="true"
+                  >close</mat-icon
+                >
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Social Media Response Tracker -->
+    <div
+      id="social-pulse"
+      [class]="
+        activeMobileTab() === 'social'
+          ? 'rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md'
+          : 'hidden lg:flex rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex-col justify-between gap-gutter-md'
+      "
+    >
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2
+            class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Social Media Response
+          </h2>
+          <span
+            class="font-mono text-mono-md text-light-success dark:text-dark-success tabular-nums"
+            >4.9 ★ Avg</span
+          >
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div
+            class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm"
+          >
+            <span
+              class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+              >Instagram Reels &amp; Stories</span
+            >
+            <span
+              class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums whitespace-nowrap"
+              >{{ store.socialStats().instagramShares }} shares • 96% pos</span
+            >
+          </div>
+          <div
+            class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm"
+          >
+            <span
+              class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+              >X (Twitter) Mentions</span
+            >
+            <span
+              class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums whitespace-nowrap"
+              >{{ store.socialStats().xMentions }} mentions • 91% pos</span
+            >
+          </div>
+          <div
+            class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm"
+          >
+            <span
+              class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+              >WhatsApp Community</span
+            >
+            <span
+              class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums whitespace-nowrap"
+              >{{ store.socialStats().whatsappReferrals }} referrals • 95%
+              pos</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <p
+          class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          {{ store.socialStats().latestSummary }}
+        </p>
+        <a
+          routerLink="/admin/social-reviews"
+          class="font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline self-start"
+          >Moderate all reviews →</a
+        >
+      </div>
+    </div>
+
+    <!-- 3. Employee Paycheck Tracker (Admin Only) / Quick Actions (Outlet & Sales Managers) -->
+    @if (store.canAccessSection('payroll')) {
+      <div
+        id="payroll"
+        [class]="
+          activeMobileTab() === 'payroll'
+            ? 'rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md'
+            : 'hidden lg:flex rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex-col justify-between gap-gutter-md'
+        "
+      >
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2
+              class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              Employee Paychecks
+            </h2>
+            <span
+              class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >Dec 2026</span
+            >
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            @for (emp of previewPayroll(); track emp.id) {
+              <div
+                class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm"
+              >
+                <div>
+                  <span
+                    class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface block"
+                    >{{ emp.name }}</span
+                  >
+                  <span
+                    class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block"
+                    >{{ emp.role }}</span
+                  >
+                </div>
+
+                @if (emp.paid) {
+                  <div class="text-right">
+                    <span
+                      class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums block"
+                      >₹{{ store.formatInr(emp.amount + emp.bonus) }}</span
+                    >
+                    <span
+                      class="font-body text-label-sm text-light-success dark:text-dark-success"
+                      >Paid</span
+                    >
+                  </div>
+                } @else {
+                  <div class="text-right flex items-center gap-gutter-sm">
+                    <span
+                      class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                      >₹{{ store.formatInr(emp.amount + emp.bonus) }}</span
+                    >
+                    <button
+                      type="button"
+                      (click)="markPaid(emp.id)"
+                      class="rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs font-body text-label-sm hover:opacity-90 transition-opacity whitespace-nowrap"
+                    >
+                      Mark Paid
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a
+            routerLink="/admin/payroll"
+            class="font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline"
+            >Open full payroll →</a
+          >
+          <a
+            routerLink="/admin/employees"
+            class="font-body text-label-sm text-light-secondary dark:text-dark-secondary hover:underline"
+            >Manage staff</a
+          >
+        </div>
+      </div>
+    } @else {
+      <div
+        [class]="
+          activeMobileTab() === 'payroll'
+            ? 'rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md'
+            : 'hidden lg:flex rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex-col justify-between gap-gutter-md'
+        "
+      >
+        <div class="flex flex-col gap-gutter-md">
+          <h2
+            class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Role Permissions
+          </h2>
+          <p
+            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            Signed in as <strong>{{ store.currentStaffRole() }}</strong> for
+            <strong>{{
+              store.currentStaffOutlet()?.name || store.currentStaffCityLabel()
+            }}</strong>.
+          </p>
+          <div class="flex flex-col gap-2 text-xs">
+            <a
+              routerLink="/admin/parts"
+              class="rounded bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-2.5 flex items-center justify-between font-medium text-light-on-surface dark:text-dark-on-surface hover:border-light-primary"
+            >
+              <span>Motor Parts Catalog</span>
+              <span class="text-light-secondary dark:text-dark-secondary">{{
+                store.canDeleteParts() ? 'Add · Modify · Delete' : 'Add · Modify'
+              }}</span>
+            </a>
+            <a
+              routerLink="/admin/social-reviews"
+              class="rounded bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-2.5 flex items-center justify-between font-medium text-light-on-surface dark:text-dark-on-surface hover:border-light-primary"
+            >
+              <span>Social Reviews</span>
+              <span class="text-light-secondary dark:text-dark-secondary">{{
+                store.canDeleteReviews() ? 'Add · Modify · Delete' : 'Modify Only'
+              }}</span>
+            </a>
+            @if (store.canManageEmployees()) {
+              <a
+                routerLink="/admin/employees"
+                class="rounded bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-2.5 flex items-center justify-between font-medium text-light-on-surface dark:text-dark-on-surface hover:border-light-primary"
+              >
+                <span>Outlet Employees</span>
+                <span class="text-light-secondary dark:text-dark-secondary"
+                  >Add · Modify · Delete</span
+                >
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </section>
+  }
+</app-admin-shell>
+
+<!-- Add / Edit Sale & Service Modal -->
+@if (modalOpen()) {
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-label="Sale or service record form"
+    class="fixed inset-0 z-50 bg-light-on-surface/40 dark:bg-black/70 flex items-center justify-center p-gutter-md tb-animate-fade"
+  >
+    <div
+      class="fixed inset-0"
+      (click)="closeModal()"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="relative z-10 w-full max-w-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-xl flex flex-col gap-gutter-md tb-animate-pop"
+    >
+      <div class="flex items-center justify-between">
+        <h3
+          class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
+        >
+          {{
+            editingId()
+              ? 'Modify Record ' + editingId()
+              : 'Add Sale / Service Record'
+          }}
+        </h3>
+        <button
+          type="button"
+          (click)="closeModal()"
+          aria-label="Close modal"
+          class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
+        >
+          <mat-icon class="text-[20px] w-[20px] h-[20px]" aria-hidden="true"
+            >close</mat-icon
+          >
+        </button>
+      </div>
+
+      <form
+        [formGroup]="crudForm"
+        (ngSubmit)="saveRecord()"
+        class="flex flex-col gap-gutter-sm"
+      >
+        <label class="flex flex-col gap-gutter-xs">
+          <span
+            class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+            >Car Make &amp; Model</span
+          >
+          <input
+            type="text"
+            formControlName="car"
+            placeholder="e.g. Hyundai Creta SX"
+            class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs"
+          />
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span
+            class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+            >Parts / Service Done</span
+          >
+          <input
+            type="text"
+            formControlName="service"
+            placeholder="e.g. Ceramic Brake Pads + Wheel Alignment"
+            class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs"
+          />
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+              >Region</span
+            >
+            <input
+              type="text"
+              formControlName="region"
+              class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs"
+            />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface"
+              >Amount (₹)</span
+            >
+            <input
+              type="number"
+              formControlName="amount"
+              placeholder="4850"
+              class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs tabular-nums"
+            />
+          </label>
+        </div>
+
+        @if (formError()) {
+          <p
+            class="font-body text-label-sm text-light-error dark:text-dark-error"
+          >
+            Please fill in all fields with a valid amount greater than zero.
+          </p>
+        }
+
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-lg py-gutter-xs font-body text-label-lg hover:opacity-90 transition-opacity"
+          >
+            Save Record
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

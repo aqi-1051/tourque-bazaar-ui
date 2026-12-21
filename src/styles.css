@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand & Semantic Colors — Refined Warm Stone & Copper + Calm Teal */
+  --color-brand-amber: #c84b1c;
+  --color-brand-teal: #0e6b6e;
+
+  --color-light-success: #157a3c;
+  --color-light-warning: #a8560b;
+  --color-light-primary: #c2410c;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #ea580c;
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: #0e6b6e;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #e3f3f3;
+  --color-light-on-secondary-container: #0a5255;
+  --color-light-tertiary: #1d4ed8;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-error: #b91c1c;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #fee2e2;
+  --color-light-on-error-container: #7f1d1d;
+  --color-light-background: #f7f7f5;
+  --color-light-on-background: #17181c;
+  --color-light-surface: #f7f7f5;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f2f1ed;
+  --color-light-surface-container: #eceae4;
+  --color-light-surface-container-high: #e4e1d9;
+  --color-light-surface-container-highest: #dad6cc;
+  --color-light-on-surface: #17181c;
+  --color-light-surface-variant: #f6e7e1;
+  --color-light-on-surface-variant: #555966;
+  --color-light-outline: #b8b6af;
+  --color-light-outline-variant: #e3e0d8;
+
+  --color-dark-success: #58b878;
+  --color-dark-warning: #e09145;
+  --color-dark-primary: #ff9a6c;
+  --color-dark-on-primary: #3b1300;
+  --color-dark-primary-container: #e25a24;
+  --color-dark-on-primary-container: #fff7f3;
+  --color-dark-secondary: #75d0d4;
+  --color-dark-on-secondary: #033336;
+  --color-dark-secondary-container: #124649;
+  --color-dark-on-secondary-container: #b5eaec;
+  --color-dark-tertiary: #93c5fd;
+  --color-dark-on-tertiary: #0c2c66;
+  --color-dark-error: #fca5a5;
+  --color-dark-on-error: #450a0a;
+  --color-dark-error-container: #7f1d1d;
+  --color-dark-on-error-container: #fee2e2;
+  --color-dark-background: #101114;
+  --color-dark-on-background: #f1f2f5;
+  --color-dark-surface: #101114;
+  --color-dark-surface-container-lowest: #16181d;
+  --color-dark-surface-container-low: #181a20;
+  --color-dark-surface-container: #1f222a;
+  --color-dark-surface-container-high: #262a33;
+  --color-dark-surface-container-highest: #2e323d;
+  --color-dark-on-surface: #f1f2f5;
+  --color-dark-surface-variant: #342520;
+  --color-dark-on-surface-variant: #a2a8b5;
+  --color-dark-outline: #4a505e;
+  --color-dark-outline-variant: #2a2e38;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Spacing Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-page-margin: 24px;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+  }
+
+  html.dark body {
+    background-color: var(--color-dark-surface);
+    color: var(--color-dark-on-surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: var(--color-dark-primary);
+  }
+}
+
+/* Ensure mat-icon aligns cleanly with text and honors font sizes */
+mat-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Custom typography helper classes matching Stitch scale */
+.text-display-lg {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.text-display-lg-mobile {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 2rem;
+  line-height: 2.375rem;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 1.5rem;
+  line-height: 1.875rem;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.text-title-lg {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 1rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.015em;
+  font-weight: 600;
+}
+
+.text-mono-md {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+}
+
+/* Smooth slide/fade drawer animations respecting reduced motion */
+@keyframes tb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tb-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes tb-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tb-animate-fade {
+  animation: tb-fade-in 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tb-animate-drawer {
+  animation: tb-slide-in-right 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tb-animate-pop {
+  animation: tb-pop-in 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-animate-fade,
+  .tb-animate-drawer,
+  .tb-animate-pop {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean custom form select styling in dark/light mode */
+select {
+  color-scheme: light;
+}
+html.dark select {
+  color-scheme: dark;
+}

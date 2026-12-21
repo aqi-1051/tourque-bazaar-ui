@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TorqueBazaar — Admin Panel (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="270eac16804f8b75===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-amber': '#D9531E',
+        'brand-teal': '#0D7377',
+        'light-success': '#147739',
+        'light-warning': '#B45309',
+        'light-primary': '#A73400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CB4914',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#00696D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9DF0F4',
+        'light-on-secondary-container': '#037074',
+        'light-tertiary': '#005F9D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FEDBD0',
+        'light-on-surface-variant': '#594139',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'dark-success': '#51A16F',
+        'dark-warning': '#BD6725',
+        'dark-primary': '#FFB59C',
+        'dark-on-primary': '#5C1900',
+        'dark-primary-container': '#F1642F',
+        'dark-on-primary-container': '#2D0800',
+        'dark-secondary': '#81D4D8',
+        'dark-on-secondary': '#003739',
+        'dark-secondary-container': '#006F73',
+        'dark-on-secondary-container': '#9BEEF2',
+        'dark-tertiary': '#9CCAFF',
+        'dark-on-tertiary': '#003257',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#594139',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#594139',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+          </span>
+          <div>
+            <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface block">TorqueBazaar</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Dealer Ops Console</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin sections" class="flex flex-col gap-gutter-xs">
+          <a href="#metrics" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span>Sales Metrics</span>
+          </a>
+          <a href="#sales-crud" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span>
+            <span>Sales &amp; Car Services</span>
+          </a>
+          <a href="#regional-offers" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span>Regional Freebies</span>
+          </a>
+          <a href="#social-pulse" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+            <span>Social Response</span>
+          </a>
+          <a href="#payroll" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span>Employee Payroll</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpAriuVEJMbuA4QRkL_AqiuaNYVgpLeaL8U8GzV0WB-TO-TAygFTnravgwuvp8HCV8t2eE8rB-GH3BlEiSHNv49pXTW1e7DyqYNvMVU3MSiD0RqRGJYuY4wjKksHyE6EkLaxgJ8TZcTp89iaK7r6S61o9kiqLPWr-MJD2xPoeo96kLA9LStAM5lfvRLOSWIoxLYVMEq3rWkZIVFFzt334WD3V-Ip3MPlRriMDHe7eA7rZDYoQL8h_O" alt="Workshop inventory highlight" class="w-10 h-10 rounded object-cover shrink-0" data-stitch-original-src="6fa1820cd6d8934b===../../images/part_oil_filter.jpg">
+        <div>
+          <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface block">Bengaluru Hub</span>
+          <span class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary block">418 SKUs Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Dealer Operations &amp; Sales Command</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manage spare-parts sales, car servicing, regional offers, social sentiment &amp; staff paychecks</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Daily / Weekly / Monthly Matrix Switcher -->
+          <div role="group" aria-label="Sales matrix period" class="inline-flex rounded-full bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" data-period="daily" class="period-btn rounded-full px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily</button>
+            <button type="button" data-period="weekly" class="period-btn rounded-full px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Weekly</button>
+            <button type="button" data-period="monthly" class="period-btn rounded-full px-gutter-md py-gutter-xs font-body text-label-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">Monthly</button>
+          </div>
+
+          <button id="adminThemeBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+            <span id="adminThemeIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- 4 KPI Cards -->
+        <section id="metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Parts &amp; Service Revenue</h2>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">trending_up</span>
+            </header>
+            <div>
+              <p id="kpiRevenue" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹14,82,400</p>
+              <p id="kpiRevenueDelta" class="font-body text-label-sm text-light-success dark:text-dark-success">+18.4% vs previous period</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Car Services Completed</h2>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary" aria-hidden="true">directions_car</span>
+            </header>
+            <div>
+              <p id="kpiServices" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">164 Cars</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Maruti, Tata, Hyundai, Mahindra</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Social Sentiment</h2>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">thumb_up</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">94.2% Positive</p>
+              <p class="font-body text-label-sm text-light-success dark:text-dark-success">312 customer shares this month</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Monthly Staff Payroll</h2>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary" aria-hidden="true">payments</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹2,64,500</p>
+              <p class="font-body text-label-sm text-light-warning dark:text-dark-warning">1 technician payout pending</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Sales & Car Service Records CRUD Section -->
+        <section id="sales-crud" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Sales Information &amp; Car Services</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Create, modify, or delete parts orders and workshop service logs.</p>
+            </div>
+            <button id="openAddModalBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm shadow-sm hover:opacity-90 self-start">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Add Sale / Service</span>
+            </button>
+          </div>
+
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Job ID</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Indian Car Make &amp; Model</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Parts / Service Done</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Region</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Amount</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="salesTableBody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3-Column Operations Grid: Regional Freebies, Social Pulse, Payroll -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- 1. Promotional Freebies & Offers -->
+          <div id="regional-offers" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Create Regional Freebie</h2>
+                <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary" aria-hidden="true">campaign</span>
+              </div>
+              <form id="offerForm" class="flex flex-col gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shop / Region</span>
+                  <select id="offerRegionInput" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs">
+                    <option value="Bengaluru — Koramangala">Bengaluru — Koramangala</option>
+                    <option value="Delhi NCR — Karol Bagh">Delhi NCR — Karol Bagh</option>
+                    <option value="Pune — Baner Hub">Pune — Baner Hub</option>
+                    <option value="Mumbai — Andheri East">Mumbai — Andheri East</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Promotional Freebie / Offer</span>
+                  <input id="offerTitleInput" type="text" placeholder="e.g. Free Wiper Blades on ₹2,999+" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs">
+                </label>
+                <button type="submit" class="rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container px-gutter-md py-gutter-sm font-body text-label-lg hover:opacity-90">
+                  Publish Regional Offer
+                </button>
+              </form>
+              <div id="activeOffersList" class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <p class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">• Bengaluru: Free Cabin Air Filter (₹3,499+)</p>
+                <p class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">• Delhi NCR: 10% Off Winter Oil Kit</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Social Media Response Tracker -->
+          <div id="social-pulse" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Social Media Response</h2>
+                <span class="font-mono text-mono-md text-light-success dark:text-dark-success">4.9 ★ Avg</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between">
+                  <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Instagram Reels &amp; Stories</span>
+                  <span class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums">148 shares • 96% pos</span>
+                </div>
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between">
+                  <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">X (Twitter) Mentions</span>
+                  <span class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums">94 mentions • 91% pos</span>
+                </div>
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between">
+                  <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">WhatsApp Community</span>
+                  <span class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums">70 referrals • 95% pos</span>
+                </div>
+              </div>
+            </div>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Latest: @rohan_drives praised Swift brake fitment in Bengaluru.</p>
+          </div>
+
+          <!-- 3. Employee Paycheck Tracker -->
+          <div id="payroll" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Employee Paychecks</h2>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 2026</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface block">Suresh Nair</span>
+                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Lead Technician</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums block">₹48,500</span>
+                    <span class="font-body text-label-sm text-light-success dark:text-dark-success">Paid</span>
+                  </div>
+                </div>
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface block">Kavita Deshmukh</span>
+                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Parts Advisor</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums block">₹36,000</span>
+                    <span class="font-body text-label-sm text-light-success dark:text-dark-success">Paid</span>
+                  </div>
+                </div>
+                <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface block">Imran Sheikh</span>
+                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Service Bay Specialist</span>
+                  </div>
+                  <div class="text-right flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹42,000</span>
+                    <button id="payImranBtn" type="button" class="rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs font-body text-label-sm">Mark Paid</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Sale & Service Modal -->
+  <div id="crudModal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 dark:bg-dark-surface-container-lowest/70 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Add Sale / Service Record</h3>
+        <button id="closeModalBtn" type="button" aria-label="Close modal">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="crudForm" class="flex flex-col gap-gutter-sm">
+        <input id="editIndex" type="hidden" value="-1">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Car Make &amp; Model</span>
+          <input id="inputCar" type="text" required placeholder="e.g. Hyundai Creta SX" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Parts / Service Done</span>
+          <input id="inputService" type="text" required placeholder="e.g. Ceramic Brake Pads + Wheel Alignment" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Region</span>
+            <input id="inputRegion" type="text" required value="Bengaluru" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Amount (₹)</span>
+            <input id="inputAmount" type="number" required placeholder="4850" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface text-body-md px-gutter-sm py-gutter-xs">
+          </label>
+        </div>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancelModalBtn" type="button" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">Cancel</button>
+          <button type="submit" class="rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-lg py-gutter-xs font-body text-label-lg">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const kpiData = {
+        daily: { rev: '₹58,400', delta: '+9.2% vs yesterday', srv: '7 Cars' },
+        weekly: { rev: '₹3,74,900', delta: '+14.1% vs last week', srv: '41 Cars' },
+        monthly: { rev: '₹14,82,400', delta: '+18.4% vs previous period', srv: '164 Cars' }
+      };
+
+      const kpiRevenue = document.getElementById('kpiRevenue');
+      const kpiRevenueDelta = document.getElementById('kpiRevenueDelta');
+      const kpiServices = document.getElementById('kpiServices');
+
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.period-btn').forEach(b => {
+            b.className = 'period-btn rounded-full px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          });
+          btn.className = 'period-btn rounded-full px-gutter-md py-gutter-xs font-body text-label-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary';
+          const d = kpiData[btn.getAttribute('data-period')];
+          kpiRevenue.textContent = d.rev;
+          kpiRevenueDelta.textContent = d.delta;
+          kpiServices.textContent = d.srv;
+        });
+      });
+
+      const records = [
+        { id: 'TB-9482', car: 'Tata Nexon XZ+', service: 'Clutch Assembly & Synthetic Oil Service', region: 'Bengaluru', amount: 11850 },
+        { id: 'TB-9483', car: 'Maruti Suzuki Swift ZXi', service: 'Bosch Ceramic Front Brake Pads + Rotor', region: 'Delhi NCR', amount: 4920 },
+        { id: 'TB-9484', car: 'Mahindra XUV700 Diesel', service: 'Fuel Injector Cleaning & Air Filter', region: 'Pune', amount: 6400 },
+        { id: 'TB-9485', car: 'Hyundai Creta SX(O)', service: 'NGK Iridium Spark Plugs + Coolant Flush', region: 'Mumbai', amount: 3890 }
+      ];
+
+      const tbody = document.getElementById('salesTableBody');
+      const modal = document.getElementById('crudModal');
+      const editIndex = document.getElementById('editIndex');
+
+      function renderTable() {
+        tbody.innerHTML = records.map((r, i) => `
+          <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">${r.id}</td>
+            <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface">${r.car}</td>
+            <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${r.service}</td>
+            <td class="px-gutter-md py-gutter-md font-body text-label-sm text-light-secondary dark:text-dark-secondary">${r.region}</td>
+            <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹${r.amount.toLocaleString('en-IN')}</td>
+            <td class="px-gutter-md py-gutter-md text-right">
+              <button type="button" data-edit="${i}" aria-label="Edit record" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" data-del="${i}" aria-label="Delete record" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-edit]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-edit'));
+            const r = records[idx];
+            editIndex.value = String(idx);
+            document.getElementById('modalTitle').textContent = 'Modify Record ' + r.id;
+            document.getElementById('inputCar').value = r.car;
+            document.getElementById('inputService').value = r.service;
+            document.getElementById('inputRegion').value = r.region;
+            document.getElementById('inputAmount').value = String(r.amount);
+            modal.hidden = false;
+          });
+        });
+
+        tbody.querySelectorAll('[data-del]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-del'));
+            records.splice(idx, 1);
+            renderTable();
+          });
+        });
+      }
+      renderTable();
+
+      document.getElementById('openAddModalBtn').addEventListener('click', function () {
+        editIndex.value = '-1';
+        document.getElementById('modalTitle').textContent = 'Add Sale / Service Record';
+        document.getElementById('crudForm').reset();
+        modal.hidden = false;
+      });
+      document.getElementById('closeModalBtn').addEventListener('click', function () { modal.hidden = true; });
+      document.getElementById('cancelModalBtn').addEventListener('click', function () { modal.hidden = true; });
+
+      document.getElementById('crudForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const idx = Number(editIndex.value);
+        const item = {
+          id: idx >= 0 ? records[idx].id : 'TB-' + (9486 + records.length),
+          car: document.getElementById('inputCar').value,
+          service: document.getElementById('inputService').value,
+          region: document.getElementById('inputRegion').value,
+          amount: Number(document.getElementById('inputAmount').value) || 0
+        };
+        if (idx >= 0) records[idx] = item;
+        else records.unshift(item);
+        modal.hidden = true;
+        renderTable();
+      });
+
+      document.getElementById('offerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const reg = document.getElementById('offerRegionInput').value.split('—')[0].trim();
+        const title = document.getElementById('offerTitleInput').value.trim();
+        if (!title) return;
+        const p = document.createElement('p');
+        p.className = 'font-body text-label-sm text-light-on-surface dark:text-dark-on-surface';
+        p.textContent = '• ' + reg + ': ' + title;
+        document.getElementById('activeOffersList').prepend(p);
+        document.getElementById('offerTitleInput').value = '';
+      });
+
+      document.getElementById('payImranBtn').addEventListener('click', function () {
+        const span = document.createElement('span');
+        span.className = 'font-body text-label-sm text-light-success dark:text-dark-success';
+        span.textContent = 'Paid';
+        this.replaceWith(span);
+      });
+
+      const adminThemeBtn = document.getElementById('adminThemeBtn');
+      const adminThemeIcon = document.getElementById('adminThemeIcon');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        adminThemeIcon.textContent = dark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('tb_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('tb_theme') === 'dark') applyTheme(true); } catch (e) {}
+      adminThemeBtn.addEventListener('click', function () {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1630 @@
+<div class="min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface">
+  <!-- Clean 3-Zone Top Bar -->
+  <header
+    class="sticky top-0 z-30 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant"
+  >
+    <div
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-6 md:gap-8"
+    >
+      <!-- Zone 1: Brand Wordmark -->
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap"
+      >
+        <span
+          class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0"
+        >
+          <mat-icon class="text-[18px] w-[18px] h-[18px]" aria-hidden="true"
+            >settings_suggest</mat-icon
+          >
+        </span>
+        <span
+          class="font-headline text-[19px] font-bold tracking-tight text-light-on-surface dark:text-dark-on-surface"
+          >TorqueBazaar</span
+        >
+      </a>
+
+      <!-- Zone 2: Clean Typography Nav Links -->
+      <nav
+        aria-label="Primary"
+        class="hidden md:flex items-center gap-7 text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        <a
+          href="#finder"
+          class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap shrink-0"
+          >Find Parts</a
+        >
+        <button
+          type="button"
+          (click)="openOutletModal()"
+          class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap shrink-0"
+        >
+          Outlets
+        </button>
+        <a
+          href="#catalog"
+          class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap shrink-0"
+          >Catalog</a
+        >
+        <a
+          href="#interior-exterior"
+          class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap shrink-0"
+          >Interior &amp; Exterior</a
+        >
+        <a
+          href="#feedback"
+          class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap shrink-0"
+          >Reviews</a
+        >
+      </nav>
+
+      <!-- Zone 3: Account, Theme & Cart Action -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Customer Account -->
+        <div class="relative">
+          @if (store.customerUser(); as user) {
+            <button
+              type="button"
+              (click)="toggleAccountMenu()"
+              aria-label="Customer account menu"
+              class="inline-flex items-center gap-2 h-9 pl-1.5 pr-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors whitespace-nowrap"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary text-[11px] font-semibold inline-flex items-center justify-center shrink-0"
+                >{{ user.avatarInitials }}</span
+              >
+              <span class="hidden sm:inline text-sm font-medium">{{
+                user.name.split(' ')[0]
+              }}</span>
+            </button>
+
+            @if (accountMenuOpen()) {
+              <div
+                class="absolute right-0 mt-2 w-60 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-lg p-3 z-40 tb-animate-pop"
+              >
+                <p
+                  class="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface truncate"
+                >
+                  {{ user.name }}
+                </p>
+                <p
+                  class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+                >
+                  {{ user.email }}
+                </p>
+                <p
+                  class="text-xs text-light-secondary dark:text-dark-secondary mt-1"
+                >
+                  Signed in via {{ user.provider }}
+                </p>
+                <div
+                  class="mt-3 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1"
+                >
+                  <a
+                    routerLink="/profile"
+                    (click)="accountMenuOpen.set(false)"
+                    class="w-full inline-flex items-center gap-2 px-2 py-1.5 rounded text-sm font-medium text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors"
+                  >
+                    <mat-icon
+                      class="text-[16px] w-[16px] h-[16px] text-light-secondary dark:text-dark-secondary"
+                      aria-hidden="true"
+                      >account_circle</mat-icon
+                    >
+                    <span>My Profile &amp; Orders</span>
+                  </a>
+                  <button
+                    type="button"
+                    (click)="openCart()"
+                    class="w-full inline-flex items-center gap-2 text-left px-2 py-1.5 rounded text-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors"
+                  >
+                    <mat-icon
+                      class="text-[16px] w-[16px] h-[16px]"
+                      aria-hidden="true"
+                      >shopping_bag</mat-icon
+                    >
+                    <span>Open Parts Bag ({{ store.cartCount() }})</span>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="signOutCustomer()"
+                    class="w-full inline-flex items-center gap-2 text-left px-2 py-1.5 rounded text-sm text-light-error dark:text-dark-error hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors"
+                  >
+                    <mat-icon
+                      class="text-[16px] w-[16px] h-[16px]"
+                      aria-hidden="true"
+                      >logout</mat-icon
+                    >
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              </div>
+            }
+          } @else {
+            <button
+              type="button"
+              (click)="openAuthModal('login', false)"
+              class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-sm font-medium text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors whitespace-nowrap"
+            >
+              <mat-icon
+                class="text-[17px] w-[17px] h-[17px]"
+                aria-hidden="true"
+                >person_outline</mat-icon
+              >
+              <span class="hidden sm:inline">Sign In</span>
+            </button>
+          }
+        </div>
+
+        @if (store.isAdminAuthenticated()) {
+          <a
+            routerLink="/admin"
+            class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-light-secondary/40 dark:border-dark-secondary/40 bg-light-secondary-container/50 dark:bg-dark-secondary-container/30 text-sm font-medium text-light-secondary dark:text-dark-secondary hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+          >
+            <mat-icon
+              class="text-[17px] w-[17px] h-[17px]"
+              aria-hidden="true"
+              >admin_panel_settings</mat-icon
+            >
+            <span class="hidden sm:inline">Admin</span>
+          </a>
+        }
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          (click)="store.toggleTheme()"
+          aria-label="Toggle light or dark theme"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors shrink-0"
+        >
+          <mat-icon class="text-[18px] w-[18px] h-[18px]" aria-hidden="true">{{
+            store.isDark() ? 'light_mode' : 'dark_mode'
+          }}</mat-icon>
+        </button>
+
+        <!-- Primary Cart Action -->
+        <button
+          type="button"
+          (click)="openCart()"
+          aria-label="Open order bag"
+          class="shrink-0 inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
+        >
+          <mat-icon class="text-[17px] w-[17px] h-[17px]" aria-hidden="true"
+            >shopping_bag</mat-icon
+          >
+          <span class="hidden sm:inline tabular-nums"
+            >Bag ({{ store.cartCount() }})</span
+          >
+          <span class="sm:hidden tabular-nums">{{ store.cartCount() }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero & Vehicle + City Finder -->
+    <section
+      id="finder"
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pt-8 md:pt-12 pb-10 md:pb-14"
+    >
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch"
+      >
+        <!-- Left Copy + Vehicle Finder -->
+        <div class="lg:col-span-7 flex flex-col justify-center gap-6">
+          <p
+            class="text-sm font-medium text-light-secondary dark:text-dark-secondary"
+          >
+            Genuine OEM Parts · {{ store.outlets().length }} Local Outlets
+            Across 5 Cities
+          </p>
+
+          <h1
+            class="font-headline text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.1] tracking-tight text-light-on-surface dark:text-dark-on-surface text-balance"
+          >
+            Right spare parts for your car, ready at a neighborhood outlet.
+          </h1>
+
+          <p
+            class="text-base md:text-[17px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xl"
+          >
+            Pick your car model and city to browse verified brake pads, filters,
+            plugs, and clutch kits with transparent GST billing and local dealer
+            support.
+          </p>
+
+          <!-- Clean Elevated Vehicle & City Finder -->
+          <form
+            (submit)="submitVehicleFinder($event)"
+            class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 md:p-5 shadow-sm flex flex-col gap-4"
+          >
+            <div
+              class="grid grid-cols-2 lg:grid-cols-4 gap-3 items-end"
+            >
+              <label class="flex flex-col gap-1.5">
+                <span
+                  class="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Car Make</span
+                >
+                <select
+                  [value]="store.selectedMake()"
+                  (change)="onMakeChange($event)"
+                  class="h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-sm px-2.5"
+                >
+                  @for (make of makes(); track make) {
+                    <option [value]="make">{{ make }}</option>
+                  }
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span
+                  class="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Model</span
+                >
+                <select
+                  [value]="store.selectedModel()"
+                  (change)="onModelChange($event)"
+                  class="h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-sm px-2.5"
+                >
+                  @for (model of store.availableModels(); track model) {
+                    <option [value]="model">{{ model }}</option>
+                  }
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span
+                  class="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >City Hub</span
+                >
+                <select
+                  [value]="store.selectedRegion()"
+                  (change)="onRegionChange($event)"
+                  aria-label="Select city"
+                  class="h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-sm px-2.5"
+                >
+                  @for (region of regions; track region.key) {
+                    <option [value]="region.key">
+                      {{ region.shortLabel }} ({{
+                        store.outletCountForCity(region.key)
+                      }})
+                    </option>
+                  }
+                </select>
+              </label>
+
+              <button
+                type="submit"
+                class="col-span-2 lg:col-span-1 h-10 inline-flex items-center justify-center gap-1.5 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-4 text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
+              >
+                <mat-icon
+                  class="text-[17px] w-[17px] h-[17px]"
+                  aria-hidden="true"
+                  >search</mat-icon
+                >
+                <span>Find Parts</span>
+              </button>
+            </div>
+
+            <div
+              class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              <span>
+                Active outlet:
+                <strong
+                  class="text-light-on-surface dark:text-dark-on-surface font-medium"
+                  >{{ store.currentOutlet().name }}</strong
+                >
+                · PIN {{ store.currentOutlet().pinCode }}
+              </span>
+              <div class="flex items-center gap-3">
+                @if (store.filterByMakeEnabled()) {
+                  <button
+                    type="button"
+                    (click)="store.clearVehicleFilter()"
+                    class="text-light-primary dark:text-dark-primary font-medium hover:underline"
+                  >
+                    Show all makes
+                  </button>
+                }
+                <button
+                  type="button"
+                  (click)="openOutletModal()"
+                  class="inline-flex items-center gap-1 text-light-secondary dark:text-dark-secondary font-medium hover:underline whitespace-nowrap"
+                >
+                  <mat-icon
+                    class="text-[15px] w-[15px] h-[15px]"
+                    aria-hidden="true"
+                    >store</mat-icon
+                  >
+                  <span
+                    >Switch outlet ({{ store.cityOutlets().length }} in
+                    {{ store.currentRegionOption().shortLabel }})</span
+                  >
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Editorial Visual -->
+        <div class="lg:col-span-5 flex">
+          <div
+            class="relative w-full min-h-[260px] lg:min-h-full rounded-lg overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"
+          >
+            @if (!heroImageFailed()) {
+              <img
+                [src]="heroImage"
+                alt="Precision ceramic brake pads, spark plugs, oil filter, and clutch hardware"
+                referrerpolicy="no-referrer"
+                (error)="heroImageFailed.set(true)"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 flex items-end justify-between gap-4"
+              >
+                <div>
+                  <p class="text-xs font-medium text-white/80">
+                    Same-Day Pickup &amp; Dispatch
+                  </p>
+                  <p class="text-base font-semibold text-white">
+                    {{ store.currentRegionOption().shortLabel }} ·
+                    {{ store.currentOutlet().area }}
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-white/90 tabular-nums"
+                  >PIN {{ store.currentOutlet().pinCode }}</span
+                >
+              </div>
+            } @else {
+              <div
+                class="w-full h-full flex flex-col items-center justify-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant p-8 text-center"
+              >
+                <mat-icon
+                  class="text-[36px] w-[36px] h-[36px]"
+                  aria-hidden="true"
+                  >settings_suggest</mat-icon
+                >
+                <span class="font-headline text-title-md"
+                  >OEM Precision Hardware</span
+                >
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parts Catalog Grid -->
+    <section
+      id="catalog"
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-12 md:py-16"
+    >
+      <!-- Outlet-Specific Multi-Freebie Carousel -->
+      <div
+        class="mb-10 rounded-xl bg-light-secondary-container/65 dark:bg-dark-secondary-container/35 border border-light-secondary/20 dark:border-dark-secondary/30 px-5 py-4 flex flex-col gap-3"
+        (mouseenter)="freebieCarouselPaused.set(true)"
+        (mouseleave)="freebieCarouselPaused.set(false)"
+        (focusin)="freebieCarouselPaused.set(true)"
+        (focusout)="freebieCarouselPaused.set(false)"
+        aria-roledescription="carousel"
+        aria-label="Outlet freebie offers"
+      >
+        @if (activeFreebie(); as offer) {
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 tb-animate-fade">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <p
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-light-secondary dark:text-dark-secondary"
+                >
+                  <mat-icon
+                    class="text-[15px] w-[15px] h-[15px]"
+                    aria-hidden="true"
+                    >card_giftcard</mat-icon
+                  >
+                  <span
+                    >{{ store.currentOutlet().name }} · PIN
+                    {{ store.currentOutlet().pinCode }}</span
+                  >
+                </p>
+                <span
+                  class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/80 text-[11px] font-semibold font-mono text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                >
+                  Min ₹{{ store.formatInr(offer.threshold) }}
+                </span>
+                <span
+                  class="px-2 py-0.5 rounded-full bg-light-secondary/12 dark:bg-dark-secondary/20 text-[11px] font-semibold text-light-secondary dark:text-dark-secondary tabular-nums"
+                >
+                  Freebie {{ safeFreebieIndex() + 1 }} /
+                  {{ store.currentFreebies().length }}
+                </span>
+              </div>
+              <p
+                class="text-sm md:text-[15px] font-semibold text-light-on-surface dark:text-dark-on-surface"
+              >
+                {{ offer.title }}
+              </p>
+              <p
+                class="text-xs md:text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5"
+              >
+                {{ offer.sub }}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-2 shrink-0">
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  (click)="prevFreebie()"
+                  aria-label="Previous freebie offer"
+                  class="w-8 h-8 rounded-full border border-light-secondary/25 dark:border-dark-secondary/35 bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/80 inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-lowest dark:hover:bg-dark-surface-container cursor-pointer transition-colors"
+                >
+                  <mat-icon
+                    class="text-[18px] w-[18px] h-[18px]"
+                    aria-hidden="true"
+                    >chevron_left</mat-icon
+                  >
+                </button>
+                <button
+                  type="button"
+                  (click)="nextFreebie()"
+                  aria-label="Next freebie offer"
+                  class="w-8 h-8 rounded-full border border-light-secondary/25 dark:border-dark-secondary/35 bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/80 inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-lowest dark:hover:bg-dark-surface-container cursor-pointer transition-colors"
+                >
+                  <mat-icon
+                    class="text-[18px] w-[18px] h-[18px]"
+                    aria-hidden="true"
+                    >chevron_right</mat-icon
+                  >
+                </button>
+              </div>
+              <button
+                type="button"
+                (click)="claimFreebie(offer.id)"
+                class="inline-flex items-center justify-center gap-1.5 rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary px-4 py-2 text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 whitespace-nowrap cursor-pointer"
+              >
+                @if (isFreebieActive(offer.id)) {
+                  <mat-icon
+                    class="text-[16px] w-[16px] h-[16px]"
+                    aria-hidden="true"
+                    >check</mat-icon
+                  >
+                }
+                <span>{{
+                  isFreebieActive(offer.id) ? 'Bonus Applied' : 'Claim Freebie'
+                }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-secondary/15 dark:border-dark-secondary/25"
+          >
+            <div
+              class="flex items-center gap-1.5"
+              role="tablist"
+              aria-label="Select freebie slide"
+            >
+              @for (item of store.currentFreebies(); track item.id; let idx = $index) {
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="safeFreebieIndex() === idx"
+                  [attr.aria-label]="'Show freebie ' + (idx + 1)"
+                  (click)="goToFreebie(idx)"
+                  [class]="
+                    safeFreebieIndex() === idx
+                      ? 'h-2 w-7 rounded-full bg-light-secondary dark:bg-dark-secondary cursor-pointer transition-all'
+                      : 'h-2 w-2 rounded-full bg-light-secondary/30 dark:bg-dark-secondary/30 hover:bg-light-secondary/60 cursor-pointer transition-all'
+                  "
+                ></button>
+              }
+            </div>
+            <span
+              class="text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+            >
+              Included: {{ offer.freebieItem }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <!-- Catalog Header & Category Tabs -->
+      <div
+        class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5"
+      >
+        <div>
+          <h2
+            class="font-headline text-2xl md:text-[30px] font-bold tracking-tight text-light-on-surface dark:text-dark-on-surface"
+          >
+            Compatible Spare Parts
+          </h2>
+          <p
+            class="text-sm md:text-[15px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1"
+          >
+            Stocked at {{ store.currentOutlet().name }} and ready for pickup or
+            home delivery.
+          </p>
+        </div>
+
+        <div
+          class="flex items-center gap-1 p-1 rounded-md bg-light-surface-container dark:bg-dark-surface-container overflow-x-auto max-w-full"
+        >
+          @for (cat of categories; track cat.key) {
+            <button
+              type="button"
+              (click)="store.setCategory(cat.key)"
+              [class]="
+                store.selectedCategory() === cat.key
+                  ? 'px-3 py-1.5 rounded text-xs font-semibold bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface shadow-sm whitespace-nowrap transition-colors'
+                  : 'px-3 py-1.5 rounded text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap transition-colors'
+              "
+            >
+              {{ cat.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Catalog Filter, Sort & Per-Page Toolbar -->
+      <div
+        class="mb-7 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
+      >
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Car Make Filter -->
+          <label class="inline-flex items-center gap-2 text-xs">
+            <span
+              class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+              >Car Make</span
+            >
+            <select
+              [value]="store.catalogMakeFilter()"
+              (change)="onCatalogMakeChange($event)"
+              aria-label="Filter parts by car make"
+              class="h-9 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-xs font-medium px-2.5"
+            >
+              <option value="all">All Makes</option>
+              @for (make of makes(); track make) {
+                <option [value]="make">{{ make }}</option>
+              }
+            </select>
+          </label>
+
+          <!-- Sort by Price & Availability -->
+          <label class="inline-flex items-center gap-2 text-xs">
+            <span
+              class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+              >Sort</span
+            >
+            <select
+              [value]="store.catalogSort()"
+              (change)="onCatalogSortChange($event)"
+              aria-label="Sort spare parts"
+              class="h-9 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-xs font-medium px-2.5"
+            >
+              @for (opt of sortOptions; track opt.key) {
+                <option [value]="opt.key">{{ opt.label }}</option>
+              }
+            </select>
+          </label>
+
+          @if (
+            store.catalogMakeFilter() !== 'all' ||
+            store.selectedCategory() !== 'all' ||
+            store.catalogSort() !== 'featured'
+          ) {
+            <button
+              type="button"
+              (click)="resetCatalogFilters()"
+              class="text-xs font-semibold text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap px-1"
+            >
+              Reset filters
+            </button>
+          }
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-3 text-xs">
+          <span
+            class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
+          >
+            {{ store.catalogRangeLabel() }}
+          </span>
+          <label class="inline-flex items-center gap-2">
+            <span
+              class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+              >Per page</span
+            >
+            <select
+              [value]="store.catalogPageSize()"
+              (change)="onPageSizeChange($event)"
+              aria-label="Items per page"
+              class="h-9 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-xs px-2.5"
+            >
+              @for (size of pageSizeOptions; track size) {
+                <option [value]="size">{{ size }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      </div>
+
+      @if (store.paginatedParts().length === 0) {
+        <div
+          class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-10 text-center flex flex-col items-center gap-3"
+        >
+          <p
+            class="font-headline text-lg font-semibold text-light-on-surface dark:text-dark-on-surface"
+          >
+            No parts matched this filter
+          </p>
+          <p
+            class="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-sm"
+          >
+            Reset the vehicle make or category filter to see all stocked OEM
+            spare parts.
+          </p>
+          <button
+            type="button"
+            (click)="resetCatalogFilters()"
+            class="mt-1 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-5 py-2 text-sm font-semibold"
+          >
+            Show All Parts
+          </button>
+        </div>
+      } @else {
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
+        >
+          @for (part of store.paginatedParts(); track part.id) {
+            <article
+              class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <!-- Clean 4:3 Photo -->
+              <div
+                class="relative aspect-[4/3] w-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden"
+              >
+                @if (!isPartImageFailed(part.id)) {
+                  <img
+                    [src]="part.imageUrl"
+                    [alt]="part.imageAlt"
+                    referrerpolicy="no-referrer"
+                    (error)="markPartImageFailed(part.id)"
+                    class="w-full h-full object-cover"
+                  />
+                } @else {
+                  <div
+                    class="w-full h-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    <mat-icon
+                      class="text-[28px] w-[28px] h-[28px]"
+                      aria-hidden="true"
+                      >build</mat-icon
+                    >
+                  </div>
+                }
+                <span
+                  [class]="
+                    part.stockCount === 0
+                      ? 'absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-light-error text-white'
+                      : part.stockCount <= 6
+                        ? 'absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-600 text-white'
+                        : 'absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-high/90 text-light-success dark:text-dark-success backdrop-blur-sm'
+                  "
+                >
+                  @if (part.stockCount === 0) {
+                    Out of Stock
+                  } @else if (part.stockCount <= 6) {
+                    Low · {{ part.stockCount }} left
+                  } @else {
+                    In Stock · {{ part.stockCount }}
+                  }
+                </span>
+              </div>
+
+              <!-- Card Details -->
+              <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <p
+                    class="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+                  >
+                    {{ part.oemCode }} · {{ part.category }}
+                  </p>
+                  <h3
+                    class="font-headline text-[16px] font-semibold leading-snug text-light-on-surface dark:text-dark-on-surface"
+                  >
+                    {{ part.name }}
+                  </h3>
+                  <p
+                    class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed"
+                  >
+                    {{ part.fitmentLabel }}
+                  </p>
+                </div>
+
+                <div
+                  class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant"
+                >
+                  <span
+                    class="font-mono text-[17px] font-semibold text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                    >₹{{ store.formatInr(part.price) }}</span
+                  >
+                  <button
+                    type="button"
+                    [disabled]="part.stockCount === 0"
+                    (click)="addPart(part)"
+                    [class]="
+                      part.stockCount === 0
+                        ? 'inline-flex items-center gap-1 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-3.5 py-2 text-xs font-semibold cursor-not-allowed whitespace-nowrap shrink-0'
+                        : 'inline-flex items-center gap-1 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-3.5 py-2 text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0'
+                    "
+                  >
+                    @if (part.stockCount === 0) {
+                      <span>Unavailable</span>
+                    } @else if (recentlyAddedId() === part.id) {
+                      <mat-icon
+                        class="text-[15px] w-[15px] h-[15px]"
+                        aria-hidden="true"
+                        >check</mat-icon
+                      >
+                      <span>Added</span>
+                    } @else {
+                      <span>Add to Bag</span>
+                    }
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        <!-- Pagination Controls -->
+        <nav
+          aria-label="Catalog pagination"
+          class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <p
+            class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
+          >
+            {{ store.catalogRangeLabel() }} · Page
+            {{ store.safeCatalogPage() }} of {{ store.totalCatalogPages() }}
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <button
+              type="button"
+              [disabled]="store.safeCatalogPage() <= 1"
+              (click)="goToPage(store.safeCatalogPage() - 1)"
+              class="inline-flex items-center gap-1 h-9 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-xs font-semibold text-light-on-surface dark:text-dark-on-surface disabled:opacity-40 disabled:cursor-not-allowed hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors"
+            >
+              <mat-icon class="text-[16px] w-[16px] h-[16px]" aria-hidden="true"
+                >chevron_left</mat-icon
+              >
+              <span>Prev</span>
+            </button>
+
+            @for (page of pageNumbers(); track page) {
+              <button
+                type="button"
+                (click)="goToPage(page)"
+                [attr.aria-current]="
+                  store.safeCatalogPage() === page ? 'page' : null
+                "
+                [class]="
+                  store.safeCatalogPage() === page
+                    ? 'h-9 min-w-[36px] px-2.5 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-xs font-semibold tabular-nums'
+                    : 'h-9 min-w-[36px] px-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-xs font-medium text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high tabular-nums transition-colors'
+                "
+              >
+                {{ page }}
+              </button>
+            }
+
+            <button
+              type="button"
+              [disabled]="store.safeCatalogPage() >= store.totalCatalogPages()"
+              (click)="goToPage(store.safeCatalogPage() + 1)"
+              class="inline-flex items-center gap-1 h-9 px-3 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-xs font-semibold text-light-on-surface dark:text-dark-on-surface disabled:opacity-40 disabled:cursor-not-allowed hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors"
+            >
+              <span>Next</span>
+              <mat-icon class="text-[16px] w-[16px] h-[16px]" aria-hidden="true"
+                >chevron_right</mat-icon
+              >
+            </button>
+          </div>
+        </nav>
+      }
+    </section>
+
+    <!-- Dedicated Interior & Exterior Showcase Section -->
+    <section
+      id="interior-exterior"
+      class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/50 dark:bg-dark-surface-container-low/30 py-12 md:py-16"
+    >
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
+        >
+          <div>
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-light-secondary dark:text-dark-secondary"
+            >
+              Cabin &amp; Body Styling
+            </p>
+            <h2
+              class="font-headline text-2xl md:text-[30px] font-bold tracking-tight text-light-on-surface dark:text-dark-on-surface mt-1"
+            >
+              Interior &amp; Exterior Upgrades
+            </h2>
+            <p
+              class="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1"
+            >
+              Custom-fit cabin comfort, HEPA air filters, LED lighting, and
+              monsoon-ready exterior hardware.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <!-- Interior Column -->
+          <div
+            class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col"
+          >
+            <div class="relative aspect-[16/8] w-full overflow-hidden">
+              <img
+                [src]="interiorHeroImage"
+                alt="Tailored 3D floor mat, leather steering wheel wrap, and aluminum pedal set"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-end justify-between p-5"
+              >
+                <div>
+                  <h3 class="font-headline text-xl font-bold text-white">
+                    Interior Essentials
+                  </h3>
+                  <p class="text-xs text-white/85 mt-0.5">
+                    {{ store.interiorParts().length }} cabin &amp; comfort items
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  (click)="browseCategory('Interior')"
+                  class="rounded-md bg-white text-black px-3.5 py-2 text-xs font-semibold hover:bg-white/90 transition-colors whitespace-nowrap"
+                >
+                  Shop Interior →
+                </button>
+              </div>
+            </div>
+            <div
+              class="p-4 flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant flex-1"
+            >
+              @for (item of store.interiorParts().slice(0, 3); track item.id) {
+                <div class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p
+                      class="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface truncate"
+                    >
+                      {{ item.name }}
+                    </p>
+                    <p
+                      class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+                    >
+                      {{ item.fitmentLabel }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <span class="font-mono text-sm font-semibold tabular-nums"
+                      >₹{{ store.formatInr(item.price) }}</span
+                    >
+                    <button
+                      type="button"
+                      [disabled]="item.stockCount === 0"
+                      (click)="addPart(item)"
+                      class="rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-3 py-1.5 text-xs font-semibold hover:opacity-90 disabled:opacity-40 whitespace-nowrap"
+                    >
+                      {{
+                        item.stockCount === 0
+                          ? 'Sold Out'
+                          : recentlyAddedId() === item.id
+                            ? 'Added'
+                            : 'Add'
+                      }}
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Exterior Column -->
+          <div
+            class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col"
+          >
+            <div class="relative aspect-[16/8] w-full overflow-hidden">
+              <img
+                [src]="exteriorHeroImage"
+                alt="LED projector headlight assembly, aerodynamic wiper blade, and wing mirror cover"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-end justify-between p-5"
+              >
+                <div>
+                  <h3 class="font-headline text-xl font-bold text-white">
+                    Exterior Hardware
+                  </h3>
+                  <p class="text-xs text-white/85 mt-0.5">
+                    {{ store.exteriorParts().length }} lighting, wiper &amp; trim
+                    items
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  (click)="browseCategory('Exterior')"
+                  class="rounded-md bg-white text-black px-3.5 py-2 text-xs font-semibold hover:bg-white/90 transition-colors whitespace-nowrap"
+                >
+                  Shop Exterior →
+                </button>
+              </div>
+            </div>
+            <div
+              class="p-4 flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant flex-1"
+            >
+              @for (item of store.exteriorParts().slice(0, 3); track item.id) {
+                <div class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p
+                      class="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface truncate"
+                    >
+                      {{ item.name }}
+                    </p>
+                    <p
+                      class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"
+                    >
+                      {{ item.fitmentLabel }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <span class="font-mono text-sm font-semibold tabular-nums"
+                      >₹{{ store.formatInr(item.price) }}</span
+                    >
+                    <button
+                      type="button"
+                      [disabled]="item.stockCount === 0"
+                      (click)="addPart(item)"
+                      class="rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-3 py-1.5 text-xs font-semibold hover:opacity-90 disabled:opacity-40 whitespace-nowrap"
+                    >
+                      {{
+                        item.stockCount === 0
+                          ? 'Sold Out'
+                          : recentlyAddedId() === item.id
+                            ? 'Added'
+                            : 'Add'
+                      }}
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Reviews Carousel & Outlet Review Composer -->
+    <section
+      id="feedback"
+      class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/50 py-12 md:py-16"
+    >
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-light-secondary dark:text-dark-secondary"
+            >
+              Verified Driver Pulse
+            </p>
+            <h2
+              class="font-headline text-2xl md:text-[30px] font-bold tracking-tight text-light-on-surface dark:text-dark-on-surface mt-1"
+            >
+              What Drivers Say Across Our Outlets
+            </h2>
+          </div>
+          <span
+            class="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            {{ store.visibleReviews().length }} verified stories · Active outlet:
+            <strong
+              class="text-light-on-surface dark:text-dark-on-surface font-semibold"
+              >{{ store.currentOutlet().name }}</strong
+            >
+          </span>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch"
+        >
+          <!-- Left: Interactive Review Carousel -->
+          <div
+            class="lg:col-span-7 flex flex-col justify-between gap-5"
+            (mouseenter)="carouselPaused.set(true)"
+            (mouseleave)="carouselPaused.set(false)"
+            (focusin)="carouselPaused.set(true)"
+            (focusout)="carouselPaused.set(false)"
+          >
+            @if (activeReview(); as review) {
+              <article
+                class="flex-1 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-6 md:p-8 flex flex-col justify-between gap-6 min-h-[300px] tb-animate-fade"
+              >
+                <div class="flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <span
+                        class="px-2.5 py-1 rounded bg-light-secondary-container/70 dark:bg-dark-secondary-container/40 font-semibold text-light-secondary dark:text-dark-secondary"
+                      >
+                        {{
+                          review.postedOnAll
+                            ? 'All Platforms · IG · X · WA · Google'
+                            : review.channel
+                        }}
+                      </span>
+                      <span
+                        class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      >
+                        {{ review.outletName || review.region }} ·
+                        {{ review.region }}
+                      </span>
+                    </div>
+                    <span
+                      class="font-mono text-sm font-semibold text-light-primary dark:text-dark-primary tabular-nums"
+                    >
+                      {{ review.rating }}
+                    </span>
+                  </div>
+
+                  <p
+                    class="font-headline text-lg md:text-[22px] font-medium leading-relaxed text-light-on-surface dark:text-dark-on-surface"
+                  >
+                    "{{ review.quote }}"
+                  </p>
+
+                  <p
+                    class="text-xs font-medium text-light-secondary dark:text-dark-secondary"
+                  >
+                    {{ review.vehicleAndPart }}
+                  </p>
+
+                  @if (review.reply) {
+                    <div
+                      class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high/60 px-4 py-3 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant border-l-2 border-light-secondary dark:border-dark-secondary"
+                    >
+                      <strong
+                        class="text-light-on-surface dark:text-dark-on-surface font-semibold"
+                        >Dealer Reply:</strong
+                      >
+                      {{ review.reply }}
+                    </div>
+                  }
+                </div>
+
+                <div
+                  class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant"
+                >
+                  <div>
+                    <p
+                      class="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface"
+                    >
+                      {{ review.author }}
+                    </p>
+                    <p
+                      class="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    >
+                      {{ review.handle }}
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums mr-1"
+                    >
+                      {{ safeReviewIndex() + 1 }} /
+                      {{ store.visibleReviews().length }}
+                    </span>
+                    <button
+                      type="button"
+                      (click)="prevReview()"
+                      aria-label="Previous review"
+                      class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors"
+                    >
+                      <mat-icon
+                        class="text-[18px] w-[18px] h-[18px]"
+                        aria-hidden="true"
+                        >chevron_left</mat-icon
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      (click)="nextReview()"
+                      aria-label="Next review"
+                      class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors"
+                    >
+                      <mat-icon
+                        class="text-[18px] w-[18px] h-[18px]"
+                        aria-hidden="true"
+                        >chevron_right</mat-icon
+                      >
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Carousel Dots -->
+              <div
+                class="flex items-center justify-center gap-2"
+                role="tablist"
+                aria-label="Select review slide"
+              >
+                @for (rev of store.visibleReviews(); track rev.id; let idx = $index) {
+                  <button
+                    type="button"
+                    role="tab"
+                    [attr.aria-selected]="safeReviewIndex() === idx"
+                    [attr.aria-label]="'Show review ' + (idx + 1)"
+                    (click)="goToReview(idx)"
+                    [class]="
+                      safeReviewIndex() === idx
+                        ? 'h-2 w-7 rounded-full bg-light-primary dark:bg-dark-primary transition-all'
+                        : 'h-2 w-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant hover:bg-light-on-surface-variant transition-all'
+                    "
+                  ></button>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Right: Post Review for Currently Selected Outlet -->
+          <div
+            class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-6 flex flex-col gap-4"
+          >
+            <div>
+              <h3
+                class="font-headline text-xl font-bold text-light-on-surface dark:text-dark-on-surface"
+              >
+                Review your selected outlet
+              </h3>
+              <p
+                class="text-xs text-light-secondary dark:text-dark-secondary font-semibold mt-1 inline-flex items-center gap-1"
+              >
+                <mat-icon class="text-[15px] w-[15px] h-[15px]" aria-hidden="true"
+                  >store</mat-icon
+                >
+                <span
+                  >{{ store.currentOutlet().name }} ({{
+                    store.currentOutlet().area
+                  }})</span
+                >
+              </p>
+              <p
+                class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1"
+              >
+                Your feedback is tagged to this outlet and appears immediately
+                in the carousel.
+              </p>
+            </div>
+
+            <form
+              [formGroup]="socialForm"
+              (ngSubmit)="submitSocialReview()"
+              class="flex flex-col gap-3 flex-1"
+            >
+              <!-- Interactive Hover Star Rating Picker (Supports None / 0 Stars) -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div
+                  class="flex items-center gap-0.5"
+                  role="radiogroup"
+                  aria-label="Rate this outlet from 0 to 5 stars"
+                  (mouseleave)="clearHoveredRating()"
+                >
+                  <span
+                    class="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant mr-2"
+                    >Rating</span
+                  >
+                  @for (star of starOptions; track star) {
+                    <button
+                      type="button"
+                      role="radio"
+                      [attr.aria-checked]="reviewRating() === star"
+                      [attr.aria-label]="'Rate ' + star + ' out of 5 stars'"
+                      [attr.title]="
+                        reviewRating() === star
+                          ? 'Click again to clear rating'
+                          : 'Rate ' + star + ' stars'
+                      "
+                      (mouseenter)="setHoveredRating(star)"
+                      (focus)="setHoveredRating(star)"
+                      (blur)="clearHoveredRating()"
+                      (click)="setRating(star)"
+                      class="p-1 rounded-md cursor-pointer transition-transform duration-150 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    >
+                      <mat-icon
+                        [class]="
+                          star <= displayRating()
+                            ? 'text-[24px] w-[24px] h-[24px] text-amber-500 dark:text-amber-400 transition-colors'
+                            : 'text-[24px] w-[24px] h-[24px] text-light-outline-variant dark:text-dark-outline-variant hover:text-amber-300 transition-colors'
+                        "
+                        aria-hidden="true"
+                        >{{ star <= displayRating() ? 'star' : 'star_border' }}</mat-icon
+                      >
+                    </button>
+                  }
+                  <button
+                    type="button"
+                    (click)="clearRating()"
+                    [attr.aria-pressed]="reviewRating() === 0"
+                    [class]="
+                      reviewRating() === 0
+                        ? 'ml-1.5 px-2 py-1 rounded-md text-[11px] font-semibold bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer transition-colors'
+                        : 'ml-1.5 px-2 py-1 rounded-md text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer transition-colors'
+                    "
+                  >
+                    None
+                  </button>
+                </div>
+                <span
+                  [class]="
+                    displayRating() === 0
+                      ? 'text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant'
+                      : 'text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums'
+                  "
+                >
+                  {{
+                    displayRating() === 0
+                      ? 'No rating'
+                      : displayRating() + ' / 5 · ' + reviewRatingLabel()
+                  }}
+                </span>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span
+                  class="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Car &amp; Part Purchased</span
+                >
+                <input
+                  type="text"
+                  formControlName="vehicleAndPart"
+                  placeholder="e.g. Tata Nexon — Bosch Ceramic Brake Pads"
+                  class="h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-sm px-3"
+                />
+              </label>
+
+              <label class="flex flex-col gap-1 flex-1">
+                <span
+                  class="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Your Experience</span
+                >
+                <textarea
+                  rows="3"
+                  formControlName="note"
+                  placeholder="Exact OEM fitment, ready at this outlet in under an hour..."
+                  class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-sm p-3 flex-1 min-h-[96px]"
+                ></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <select
+                  formControlName="channel"
+                  aria-label="Choose social media channel"
+                  class="h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-xs font-medium px-3 cursor-pointer"
+                >
+                  <option value="Instagram">Instagram</option>
+                  <option value="X (Twitter)">X (Twitter)</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Google Reviews">Google Reviews</option>
+                  <option value="All">Post on All Platforms</option>
+                </select>
+                <button
+                  type="submit"
+                  class="h-10 inline-flex items-center gap-1.5 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-4 text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap cursor-pointer"
+                >
+                  <mat-icon
+                    class="text-[16px] w-[16px] h-[16px]"
+                    aria-hidden="true"
+                    >send</mat-icon
+                  >
+                  <span>Post Review</span>
+                </button>
+              </div>
+
+              @if (socialValidationError()) {
+                <p class="text-xs text-light-error dark:text-dark-error">
+                  Please write at least 5 characters before sharing.
+                </p>
+              }
+              @if (socialSuccess()) {
+                <p class="text-xs text-light-success dark:text-dark-success">
+                  Thanks! Your review for {{ store.currentOutlet().name }} is
+                  now live
+                  @if (socialPostedAllSuccess()) {
+                    across Instagram, X (Twitter), WhatsApp, and Google Reviews.
+                  } @else {
+                    in the carousel.
+                  }
+                </p>
+              }
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Refined Footer with About & Direct App/Web Social Media Channels -->
+  <footer
+    class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low"
+  >
+    <div
+      class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-12 grid grid-cols-1 md:grid-cols-12 gap-8"
+    >
+      <!-- About -->
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <span
+          class="font-headline text-lg font-bold text-light-on-surface dark:text-dark-on-surface"
+          >About TorqueBazaar</span
+        >
+        <p
+          class="text-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md"
+        >
+          TorqueBazaar helps Indian car owners buy genuine OEM spare parts with
+          zero guesswork, honest GST pricing, and neighborhood outlets across
+          Bengaluru, Delhi NCR, Pune, Mumbai, and Kolkata.
+        </p>
+        <div
+          class="pt-1 flex flex-col gap-0.5 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          <span
+            class="font-semibold text-light-on-surface dark:text-dark-on-surface"
+            >{{ store.currentOutlet().name }} ({{
+              store.currentOutlet().pinCode
+            }})</span
+          >
+          <span>{{ store.currentOutlet().address }}</span>
+          <span
+            >{{ store.currentOutlet().hours }} ·
+            {{ store.currentOutlet().phone }}</span
+          >
+        </div>
+      </div>
+
+      <!-- Active Outlet Social Media Channels (Open Web / Native App) -->
+      <div class="md:col-span-4 flex flex-col gap-3">
+        <h2
+          class="font-headline text-base font-semibold text-light-on-surface dark:text-dark-on-surface"
+        >
+          Connect with {{ store.currentOutlet().area }}
+        </h2>
+        <p
+          class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          Tap any icon to open in web — launches the installed app directly on
+          mobile.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Instagram -->
+          <a
+            [href]="
+              socialUrl('instagram', store.currentOutlet().instagramHandle)
+            "
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-transparent hover:border-[#E1306C]/40 px-3 py-2.5 flex items-center gap-2.5 transition-colors"
+          >
+            <span
+              class="w-8 h-8 rounded-md bg-[#E1306C]/12 text-[#E1306C] flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm5.25-2.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"
+                />
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span
+                class="text-xs font-semibold text-light-on-surface dark:text-dark-on-surface block"
+                >Instagram</span
+              >
+              <span
+                class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate block"
+                >{{ store.currentOutlet().instagramHandle }}</span
+              >
+            </span>
+          </a>
+
+          <!-- X (Twitter) -->
+          <a
+            [href]="socialUrl('x', store.currentOutlet().xHandle)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-transparent hover:border-light-on-surface/30 px-3 py-2.5 flex items-center gap-2.5 transition-colors"
+          >
+            <span
+              class="w-8 h-8 rounded-md bg-light-on-surface/10 dark:bg-dark-on-surface/15 text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"
+                />
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span
+                class="text-xs font-semibold text-light-on-surface dark:text-dark-on-surface block"
+                >X (Twitter)</span
+              >
+              <span
+                class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate block"
+                >{{ store.currentOutlet().xHandle }}</span
+              >
+            </span>
+          </a>
+
+          <!-- WhatsApp -->
+          <a
+            [href]="
+              socialUrl(
+                'whatsapp',
+                store.currentOutlet().whatsappGroup,
+                store.currentOutlet().phone
+              )
+            "
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-transparent hover:border-[#25D366]/45 px-3 py-2.5 flex items-center gap-2.5 transition-colors"
+          >
+            <span
+              class="w-8 h-8 rounded-md bg-[#25D366]/14 text-[#128C7E] dark:text-[#25D366] flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.51-8.41ZM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.45-4.44 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+                />
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span
+                class="text-xs font-semibold text-light-on-surface dark:text-dark-on-surface block"
+                >WhatsApp</span
+              >
+              <span
+                class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate block"
+                >{{ store.currentOutlet().whatsappGroup }}</span
+              >
+            </span>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            [href]="
+              socialUrl('youtube', store.currentOutlet().youtubeChannel)
+            "
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-transparent hover:border-[#FF0000]/40 px-3 py-2.5 flex items-center gap-2.5 transition-colors"
+          >
+            <span
+              class="w-8 h-8 rounded-md bg-[#FF0000]/12 text-[#FF0000] flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.53 3.58 12 3.58 12 3.58s-7.53 0-9.39.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12c1.86.5 9.39.5 9.39.5s7.53 0 9.39-.5a3 3 0 0 0 2.11-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.23 3.6-6.23 3.6Z"
+                />
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span
+                class="text-xs font-semibold text-light-on-surface dark:text-dark-on-surface block"
+                >YouTube</span
+              >
+              <span
+                class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate block"
+                >{{ store.currentOutlet().youtubeChannel }}</span
+              >
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cities -->
+      <div class="md:col-span-3 flex flex-col gap-3">
+        <h2
+          class="font-headline text-base font-semibold text-light-on-surface dark:text-dark-on-surface"
+        >
+          Cities
+        </h2>
+        <div class="flex flex-col gap-1.5">
+          @for (region of regions; track region.key) {
+            <button
+              type="button"
+              (click)="selectCityAndOpenOutlets(region.key)"
+              [class]="
+                store.selectedRegion() === region.key
+                  ? 'text-left text-xs font-semibold text-light-primary dark:text-dark-primary cursor-pointer'
+                  : 'text-left text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors cursor-pointer'
+              "
+            >
+              {{ region.shortLabel }} ({{
+                store.outletCountForCity(region.key)
+              }}
+              outlets)
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="border-t border-light-outline-variant dark:border-dark-outline-variant py-4"
+    >
+      <div
+        class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        <span>TorqueBazaar India · Genuine OEM Spare Parts</span>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <span class="font-mono tabular-nums"
+            >Support: 1800-209-4480 · GSTIN Verified</span
+          >
+          @if (store.isAdminAuthenticated()) {
+            <a
+              routerLink="/admin"
+              class="inline-flex items-center gap-1 font-medium text-light-secondary dark:text-dark-secondary hover:underline whitespace-nowrap"
+            >
+              <mat-icon
+                class="text-[15px] w-[15px] h-[15px]"
+                aria-hidden="true"
+                >admin_panel_settings</mat-icon
+              >
+              <span>Admin Console ({{ store.currentStaffRole() }})</span>
+            </a>
+          } @else if (!store.isCustomerLoggedIn()) {
+            <a
+              routerLink="/admin"
+              class="inline-flex items-center gap-1 font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors whitespace-nowrap"
+            >
+              <mat-icon
+                class="text-[15px] w-[15px] h-[15px]"
+                aria-hidden="true"
+                >admin_panel_settings</mat-icon
+              >
+              <span>Admin Login</span>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<app-cart-drawer
+  [open]="cartOpen()"
+  (closed)="closeCart()"
+  (authRequested)="openAuthModal($event, true)"
+/>
+
+<app-customer-auth-modal
+  [open]="authModalOpen()"
+  [initialMode]="authModalMode()"
+  [orderGateNotice]="authOrderGate()"
+  (closed)="closeAuthModal()"
+  (authenticated)="onCustomerAuthenticated()"
+/>
+
+<app-outlet-selector-modal
+  [open]="outletModalOpen()"
+  (closed)="closeOutletModal()"
+/>

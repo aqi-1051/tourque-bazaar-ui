@@ -1,0 +1,6 @@
+{
+  "name": "TorqueBazaar",
+  "description": "Genuine OEM spare parts storefront and dealer operations console for Indian car makes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
